@@ -12,6 +12,10 @@ The pack version is independent of the Memolok server's. You install the pack on
 
 ## Unreleased
 
+*Everything that has landed has shipped. This section is a placeholder.*
+
+## 0.51.0-beta — 2026-12-18
+
 - **Your agent can list the feedback reports you have sent to Memonos**, newest first, so reading one back or correcting it does not depend on your agent still holding its id. It lists only your own reports, never anyone else's.
 
 ## 0.50.2-beta — 2026-11-27
