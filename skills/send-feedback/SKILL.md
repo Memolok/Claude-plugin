@@ -36,7 +36,7 @@ Load the **`memolok-method`** skill for prose format and the capture-versus-draf
 - Never put the user's dictated words through your own phrasing — they go in `userVerbatim` intact
 - Pass the pack version you read in `memolok-method` as `pluginVersion`; never claim a server's version — the servers record their own
 - Say "sent" only after the write succeeded
-- Keep the returned ids in the session — nothing lists or searches reports
+- Keep the returned ids in the session — they are the quickest way back to a report, though `list_feedback` finds the user's own without them
 
 ## When this skill applies
 
@@ -59,7 +59,7 @@ The obvious case is a call that failed. Three less obvious ones are the reason t
 
 **Recognising these is your judgment, and nothing else will do it.** You are the only party holding the evidence at the moment it exists. A user will not write it up, and a later session cannot: it starts cold.
 
-Report it even if you might be wrong. A mistaken report costs Memolok one delete; an unreported fault costs everyone the next occurrence.
+Report it even if you might be wrong. A mistaken report costs Memonos a moment's triage; an unreported fault costs everyone the next occurrence.
 
 ## Workflow
 
@@ -140,9 +140,9 @@ Give them the titles and their ids, and keep the ids in the session:
 
 ### 5. Correcting a report
 
-`update_feedback(feedbackId, patch)` — your own reports, no time limit, for as long as you hold the id. **Arrays replace rather than merge**, exactly as `update_MDR` works: to add one evidence item, send the whole list back.
+`update_feedback(feedbackId, patch)` — your own reports, no time limit. **Arrays replace rather than merge**, exactly as `update_MDR` works: to add one evidence item, send the whole list back.
 
-`get_feedback(feedbackId)` reads one back. Both may legitimately return not-found for a report that once existed — triage culls duplicates and noise by deleting — so treat an id as a handle, not a guarantee.
+`get_feedback(feedbackId)` reads one back, and `list_feedback` lists the user's own reports, newest first, when the id is no longer in the session. `get_feedback` and `update_feedback` answer not-found for a report that is not the user's, or an id that is wrong.
 
 ## Field quality
 
@@ -162,7 +162,7 @@ The difference is not length. It is that the second one can be acted on without 
 
 **Within-session only.** This channel carries what you observed in the session you are in. Noticing that Memolok has got *worse over time* — a skill that used to read better, a workflow that used to be smoother — is deliberately out of scope: you start each session cold and cannot honestly compare.
 
-**Duplicates are not your problem.** Do not check whether something was already reported; you have no way to, and Memonos collapses repeats during triage. File it.
+**Duplicates are not your problem.** Do not check whether something was already reported: `list_feedback` shows only the user's own reports, never anyone else's, and Memonos collapses repeats during triage. File it.
 
 ## Tips
 

@@ -528,7 +528,7 @@ There is no `outcome` field and no report-class field. A call that returned 200 
 
 **Never send** `submittedBy`, `submittedAt`, `serverVersion`, `modelVersion` or `apiVersion` in a report — the servers record those and refuse a caller that sets them. The pack's own version goes in `pluginVersion`, beside `reports` and never inside one; `artifacts[].version` is for anything else you can actually read, such as a skill's.
 
-Returns `{ reports: [{ feedbackId, title, kind, submittedAt }, …] }` in submission order — a digest, not the bodies. Keep the ids. Refused with `incomplete` → **never repeat it on your own**: some reports may be stored, and a repeat may store them twice. Tell the user.
+Returns `{ reports: [{ feedbackId, title, kind, submittedAt }, …] }` in submission order — a digest, not the bodies. Keep the ids; `list_feedback` finds them again if they are lost. Refused with `incomplete` → **never repeat it on your own**: some reports may be stored, and a repeat may store them twice. Tell the user; `list_feedback` shows which were stored.
 
 ### `get_feedback`
 
@@ -536,7 +536,16 @@ Returns `{ reports: [{ feedbackId, title, kind, submittedAt }, …] }` in submis
 | --- | --- | --- |
 | `feedbackId` | string (`mfb_` + 16) | yes |
 
-Your own reports only. A stranger's id returns *not found* rather than a permission error, and so does a report deleted during triage.
+Your own reports only. A stranger's id returns *not found* rather than a permission error.
+
+### `list_feedback`
+
+| Param | Type | Required |
+| --- | --- | --- |
+| `limit` | int | no (default 25, clamped to 100) |
+| `offset` | int | no (default 0) |
+
+Read-only. **Your own reports only**: nothing lists anyone else's. Returns **prose, not an envelope**, newest first: each report's title, id and kind, the day it was submitted and, once corrected, the day it was last corrected. No body — `get_feedback` reads one whole. The page states the total; holding fewer reports than it states means you have not seen them all, so say so.
 
 ### `update_feedback`
 
@@ -569,7 +578,7 @@ Owner-only, no time limit. Patchable: `title`, `kind`, `report`, `userVerbatim`,
 | `access-denied` | `You do not have the necessary permissions to share this ledger.` | `share_MDL` by a member or visitor; only an admin or owner shares a ledger |
 | `create-ledger-closed` | `You do not have the necessary permissions to create ledgers.` | `create_MDL` by someone whose account is not allowed to create one. Every account may from the day it is created, except a demo account; otherwise an administrator changes it. Do not retry |
 | `incomplete` | `This analysis was only partly created: …` | See `create_analysis` above: do not repeat it on your own |
-| `incomplete` | `This batch of feedback reports was only partly written: …` | The service failed after sending the batch, so some reports may be stored. Tell the user; repeating may store them twice, which triage cleans up |
+| `incomplete` | `This batch of feedback reports was only partly written: …` | The service failed after sending the batch, so some reports may be stored; `list_feedback` shows which were. Repeating may store them twice. Tell the user |
 | `incomplete` | `This change to the Memolok Decision Record was only partly made: …` | `transition_MDR_status` or `uncommit_MDR`: repeat the identical call to complete it (`write-failures.md`). **The same code on `create_analysis` or `submit_feedback` means the opposite**, as the rows above say: the tool decides which |
 | `change-pending` | `An earlier transition of this Memolok Decision Record to Accepted was only partly made. …`, `An earlier uncommit of this Memolok Decision Record was only partly made. …` | Repeat the earlier call it names first, then this one |
 | `change-pending` | `This Matter is being replaced by another call, and nothing was written. …`, `A Matter this call takes up was being replaced at the same moment, and nothing was written. …` | `replace_matter`, `create_analysis` or `attach_analysis_reference` met another call replacing that Matter. Read it again, and repeat shortly if the call still applies |
@@ -625,6 +634,6 @@ Owner-only, no time limit. Patchable: `title`, `kind`, `report`, `userVerbatim`,
 | `This Memolok Decision Ledger already holds {n} scratchpads, …` | `invalid-request` | The ledger's note limit. The user deletes notes of theirs they no longer need; an admin or owner can delete anyone's |
 | `claimDescription is required when analysis produces a Memolok Decision Record.` | `invalid-request` | Path A without a claim |
 | `A Memolok Decision Record cannot cite its own Observed Outcome in hasContext...` | `invalid-request` | DTP violation |
-| `Feedback report not found.` | `not-found` | Not yours, wrong id, or deleted during triage |
+| `Feedback report not found.` | `not-found` | Not yours, or wrong id |
 | `reports[n] may not set serverVersion, …` | `invalid-request` | The server records the build; a caller cannot claim one |
 | `reports[n].evidence[m] must carry either a response … or an excerpt` | `invalid-request` | An evidence item that asserts nothing |
