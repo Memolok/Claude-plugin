@@ -30,7 +30,7 @@
 | Wake | `record_observed_outcome`, `get_observed_outcome` (one, whole), `discover_observed_outcomes` (a ledger's wake as prose, each with its summary and recorded result) |
 | Learning delta, one record | `get_MDR_learning_delta` |
 | Working notes | `create_scratchpad`, `get_scratchpad` (one, whole), `replace_scratchpad`, `delete_scratchpad`, `discover_scratchpads` (a ledger's notes as prose, each with the title and summary Memolok derived for it) |
-| Feedback to Memonos, the team behind Memolok | `submit_feedback`, `get_feedback`, `update_feedback` — see the `send-feedback` skill |
+| Feedback to Memonos, the team behind Memolok | `submit_feedback`, `get_feedback`, `list_feedback` (the user's own reports, newest first), `update_feedback` — see the `send-feedback` skill |
 
 ### Graph edges, almanac context, `retractable`
 
@@ -48,9 +48,7 @@ Re-analysis, by contrast, **is** available: open a second analysis over the same
 
 ### Feedback reports are not ledger entities
 
-`submit_feedback` sends the feedback to Memonos, not to the user's own ledger. A report has no `mdlGuid` tenancy, carries no Claim, cannot be cited, and never becomes a Matter. Mental model: write-only — there is **no list and no search**: a report is reachable only by an id its submitter still holds, and it may be deleted server-side during triage, so `get_feedback` legitimately returns not-found for something that existed.
-
-Do not simulate the missing enumeration by keeping a local index of what you sent.
+`submit_feedback` sends the feedback to Memonos, not to the user's own ledger. A report has no `mdlGuid` tenancy, carries no Claim, cannot be cited, and never becomes a Matter. `list_feedback` lists the user's own reports, but **nothing lists or searches anyone else's**, and triage by Memonos is not exposed as a tool. `get_feedback` returns not-found for a report that is not the user's, or an id that is wrong.
 
 ### Portfolio intelligence
 
