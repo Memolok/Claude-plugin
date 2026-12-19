@@ -25,7 +25,9 @@ Confirm `retractable` is exactly `true`. Never call `uncommit_MDR` speculatively
 
 A record is anchored when another record's `supersedes`, `amends`, `dependsOn` or `conflictsWith` cites its number, when one of its open questions has been settled, or when any observed outcome was realized from it — and, fourth, when someone has **declared** that something outside the ledger cites it. That declaration is `anchor_MDR`; the ledger cannot observe an external citation, so it is asserted rather than detected, and there is no way to withdraw one.
 
-Note the first of those: **amending a record Anchors it.** If you may want to Uncommit something later, amend it later too.
+Note the first of those: **amending a record Anchors it.** A record worth amending is usually in force and acted on, so nothing honest is lost; where one may still have been recorded in error, uncommit and fix it before anything amends it.
+
+Uncommit is a short window for correcting a recording error before anything rests on the record, not an option to keep open. Never leave a citation unwritten or an outcome unrecorded to keep a record retractable.
 
 ## Step 1 — Uncommit
 

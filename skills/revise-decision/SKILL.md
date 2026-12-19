@@ -7,7 +7,7 @@ argument-hint: "<record> <what changes>"
 
 # /memolok:revise-decision — Change a sealed decision
 
-Sealed records cannot be edited in place. This skill picks the honest route: amend part of it, supersede with a successor, or uncommit and re-admit.
+A sealed record is the current course and the reasons for it; changing that course is a new record, never an edit in place. This skill picks the honest route: amend part of it, supersede with a successor, or uncommit and re-admit.
 
 Revising is the ledger working, not a confession. The original keeps the reasons it was made, which is exactly what lets the user change course without losing them — so offer the route readily, and never ask them to justify changing their mind. The costs this skill names decide *which* route, never *whether* to change.
 
@@ -59,7 +59,7 @@ get_MDR(mdlGuid, mdr)
 | Part of it; the rest still governs | **Amend** — step 4 |
 | All of it; the decision is withdrawn | **Supersede** — step 5 |
 
-Then read `retractable`, which is a read and not a guess. Proposing an uncommit on an anchored record wastes the user's time and implies the ledger is more malleable than it is. Amend and supersede work at either value.
+Then read `retractable`, which is a read and not a guess. Proposing an uncommit on an anchored record wastes the user's time. Amend and supersede work at either value.
 
 ### 3. Uncommit and re-admit
 
@@ -92,7 +92,7 @@ The original stays **Accepted** and keeps governing. A new record states the cha
 2. Patch `amends: [7]` on the successor while it is still staged.
 3. Commit it. At admission the target gains `amendedBy` pointing back, so a reader who opens the original sees that something later qualified it.
 
-**Say what it costs before writing it.** The amendment Anchors the record it names, permanently: the target can never be Uncommitted again by anyone. Amending sounds lighter than superseding and spends that option just as finally. If the user might still want to take the original back, amend later.
+**Say what it does before writing it.** The amendment Anchors the record it names, permanently: the target can never be Uncommitted again by anyone. That is rarely a loss: a record still in force and worth amending has usually been acted on, and withdrawing it is no longer an honest correction. Only if the original may still have been recorded in error, with nothing yet resting on it, settle that first.
 
 Both ends must be **Accepted**, for the same reason. Only an Accepted record has content still in force for the opt-out default to carry forward. A **Rejected** record can neither amend nor be amended — nothing it says is in force, so there are no deltas to apply and nothing to apply them to — and a **Superseded** target has already had its whole content retired.
 
@@ -151,7 +151,7 @@ If the user wants to erase an embarrassing decision rather than correct a record
 - Uncommitting an anchored record — amend or supersede instead.
 - Amending or superseding anything but an `Accepted` record.
 - Superseding the same record twice.
-- Un-anchoring anything. Amending a record spends its Uncommit path for good.
+- Un-anchoring anything. Amending a record closes its Uncommit path for good.
 - Dissolving a `conflictsWith` pair. It Anchors both records, including the one that declared it.
 - Recovering the old number after re-admission.
 - Changing when a sealed record says it was decided. `decidedAt` is stated only at the seal, and only an uncommit clears it.
@@ -159,7 +159,7 @@ If the user wants to erase an embarrassing decision rather than correct a record
 ## Tips
 
 - A record can be un-uncommittable for a reason the graph does not show — a **declared** anchor — so read `retractable`, never infer it from the edges. **The refusal names the kind**: `Anchored (project)` or `Anchored (other)` means it was declared rather than derived.
-- Recording a wake usually anchors its source record, so uncommit *before* registering outcomes if revision is still on the table.
+- Recording a wake usually anchors its source record, and rightly: a decision with outcomes has acted in the world, so it is amended or superseded, not uncommitted. Never hold an outcome back to keep a record retractable.
 - `uncommit_MDR` needs admin or owner. A `member` gets a permission error and needs the ledger owner.
 - Re-admission takes the next number from the live high-water mark. Uncommitting the most recent record and re-admitting it often returns the same number; uncommitting an older one does not.
 - A supersession chain is readable history. Do not collapse or tidy it.

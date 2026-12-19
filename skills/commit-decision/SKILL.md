@@ -7,7 +7,7 @@ argument-hint: "[accept | reject] <record>"
 
 # /memolok:commit-decision — Seal at t₀
 
-Takes a staged record across t₀. The server records when it sealed, assigns the ledger number, and seals the body permanently; when the decision was made is the sealing moment unless you state an earlier one.
+Takes a staged record across t₀. The server records when it sealed, assigns the ledger number, and seals the body as the record of what was decided and why, so a later change of course is a new record rather than an edit. When the decision was made is the sealing moment unless you state an earlier one.
 
 ## Usage
 
@@ -73,7 +73,7 @@ State what is being committed, name what seals, and ask once:
 
 > **Ready to seal this on the ledger.**
 >
-> You're committing to **a single drive plus a scheduled off-device backup** for the FLAC library, and I'll record you as the one who decided. The moment I commit, the record seals — Verdict, alternatives, expected outcomes and open questions all become immutable ledger evidence.
+> You're committing to **a single drive plus a scheduled off-device backup** for the FLAC library, and I'll record you as the one who decided. The moment I commit, the record seals — Verdict, alternatives, expected outcomes and open questions stay on the ledger as written, the reasons behind this course. Changing it later is a new decision that amends or replaces this one.
 >
 > **Still open by design:** backup destination and schedule. That travels with the record and can be settled by a later decision.
 >
@@ -81,7 +81,7 @@ State what is being committed, name what seals, and ask once:
 
 Then wait for an explicit yes.
 
-Naming the open questions here is deliberate: it shows they are intended, so the user is not surprised to find them frozen on the record later.
+Naming the open questions here is deliberate: it shows they are intended, so the user is not surprised to find them on the sealed record later.
 
 So is naming who decided: said aloud, a wrong decider gets corrected before it is recorded. Who that is, with a user present or in an unattended run, is *Who held each role* in the method's `facilitation.md`.
 
@@ -125,7 +125,7 @@ Offer **Rejected** as readily as Accept, and in more situations than an exhauste
 
 ## After t₀
 
-**The record receives a number at t₀ (in addition to its handle).** If anything outside the ledger is going to cite it — code, documentation, a commit message, a message to somebody, notes kept for later sessions — this is the moment that becomes possible, and the citation has to be anchored before it is written, with the user told first that an anchored record can never be uncommitted. The **`memolok-citations`** skill carries the order and the form.
+**The record receives a number at t₀ (in addition to its handle).** If anything outside the ledger is going to cite it — code, documentation, a commit message, a message to somebody, notes kept for later sessions — this is the moment that becomes possible, and the citation has to be anchored before it is written. Work built against the record already acts on it, so anchoring is what should follow; ask the user first only if the record might still be withdrawn as a recording mistake, since an anchored record can never be uncommitted. The **`memolok-citations`** skill carries the order and the form.
 
 ## Tips
 

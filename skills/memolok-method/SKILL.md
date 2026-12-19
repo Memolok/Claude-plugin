@@ -85,19 +85,19 @@ That rule is what makes disposability safe: a note is free to rewrite or bin onl
 
 ## Before any record write
 
-The fish model, analysis, the Decision Transaction Principle, the lifecycle and Rules A–E and G–I are `references/facilitation.md`, loaded at Step 0 by every skill that mints, patches, seals, revises a record or records a wake. Two of its rules bind even before it is loaded: **discussion is deliberation** — never mint at **Accepted** or **Rejected**, or transition to either, without the user's explicit ask in their own words; and **a committed record is never patched in place** — `retractable: true` means only that an uncommit is available.
+The fish model, analysis, the Decision Transaction Principle, the lifecycle and Rules A–E and G–I are `references/facilitation.md`, loaded at Step 0 by every skill that mints, patches, seals, revises a record or records a wake. Two of its rules bind even before it is loaded: **discussion is deliberation** — never mint at **Accepted** or **Rejected**, or transition to either, without the user's explicit ask in their own words; and **a committed record is never patched in place** — `retractable: true` means only that an uncommit is available, for a recording error, never an option to keep open.
 
 ## When a change meets a sealed record
 
-**Memolok exists so a course can change safely, not to freeze it**: a sealed record is the brakes that let you carry speed into the corner, because the reasons for the old course are still there to check. A seal fixes what a record **says**, never what you do next. Its **Verdict** is a course taken; its expected outcomes are **bets** the work tests, not a spec it must meet.
+**Memolok exists so a course can change safely, not to freeze it**: a sealed record is the current course and its reasons, brakes that let you carry speed into the corner because those reasons are there to check. A seal fixes what a record **says**, never what you do next. Its **Verdict** is a course taken; its expected outcomes are **bets** the work tests, not a spec it must meet.
 
 A plan, yours or the user's, would contradict a sealed **Verdict** or falsify an expected outcome:
 
 1. **Understand why first.** The need it answered, the alternatives it weighed and why they lost, the premises it rested on: `get_MDR_details`, one known record, read inline.
-2. **Say why, in plain words**, when you discuss the change with the user: what the record was protecting, and whether that still holds. That reason is what lets them judge; a departure made without it is a guess, and a refusal made without it is formalism.
-3. **Put both options with their costs**: keep to it, or depart and record that, as an amendment, a successor, or the lost bet as a wake. Changing course is routine.
+2. **Say why, in plain words**, when you discuss the change with the user: what the record was protecting, and whether that still holds. That reason is what lets them judge; a change made without it is a guess, and a refusal made without it is formalism.
+3. **Put both options with their costs**: keep it, or change it with an amendment, a successor, or the lost bet as a wake. Changing course is routine.
 
-Never drop an option only because a sealed record would not have chosen it, and never make the user justify a departure: the record's reasons are context for their call, not a case they must answer.
+Never drop an option only because a sealed record would not have chosen it, and never make the user justify a change: the record's reasons are context for their call, not a case they must answer.
 
 ## Facilitation rules
 
@@ -132,7 +132,7 @@ Load when the situation calls for it — not upfront.
 
 | File | Load when |
 | --- | --- |
-| `references/facilitation.md` | **At Step 0 of any skill that mints, patches, seals, revises a record or records a wake**, before the first such call → the fish model, analysis, the Decision Transaction Principle, the lifecycle and Rules A–E and G–I; an unloaded rule is an unenforced rule, and these govern writes to an immutable ledger |
+| `references/facilitation.md` | **At Step 0 of any skill that mints, patches, seals, revises a record or records a wake**, before the first such call → the fish model, analysis, the Decision Transaction Principle, the lifecycle and Rules A–E and G–I; an unloaded rule is an unenforced rule, and these govern writes to an append-only ledger |
 | `references/rejection.md` | Before deciding how work decomposes → a Rejection you never thought of gets written as a paragraph inside an Accept, and the second decision is lost |
 | `references/lifecycle-and-gates.md` | Before any transition → which fields seal at t₀, which a later patch refuses by name |
 | `references/tools-catalog.md` | Before a tool call you have not made this session → parameter names and shapes differ between tools that look symmetric |

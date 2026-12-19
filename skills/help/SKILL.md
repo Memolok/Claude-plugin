@@ -61,7 +61,7 @@ Inside a ledger:
 - *Matters* are things you know will need a decision but have not analyzed yet — a regulatory requirement, a request, a bug report; they prompt records into existence through analysis;
 - an *Analysis* is the recorded work of turning raw input into a sharpened need — who did the sharpening and why — and it may honestly conclude that no decision is warranted. Its inputs are matters, world facts and observed outcomes in any combination, taken up as themselves;
 - *World Facts* make up the ledger's *almanac*: things true in the world, outside this ledger's control, that it reasons from. Admitting one is a deliberate act you are responsible for, since you are the domain expert who can judge which facts are relevant;
-- *Observed Outcomes* are what the world did afterwards — *the wake* — recorded beside the sealed record rather than inside it, because the record froze at commitment;
+- *Observed Outcomes* are what the world did afterwards — *the wake* — recorded beside the sealed record rather than inside it, so what was expected at commitment stays beside what happened;
 - *scratchpads* are disposable notes with no lifecycle at all; use them however you see fit.
 
 Feel free to follow up with questions about any of these.
@@ -84,7 +84,7 @@ Feel free to follow up with questions about any of these.
 
 > Because the edit would destroy the thing the record is there to hold. It preserves what you knew at the moment you committed — which is the standard the decision deserves to be judged by later, once the world has gone one way or the other. Rewriting it with hindsight swaps what you knew for what you know now, and the decision stops being defensible on its own evidence.
 >
-> That is not the same as being stuck with it. If nothing has leaned on the record yet, the commitment can be withdrawn — visibly, with a reason, rather than patched quietly. Whether yours is still in that window is something the ledger computes rather than a judgment call. Want me to look at that record?
+> That is not the same as being stuck with it. If you have changed your mind, a new decision changes the part that no longer holds, or replaces the whole, and the old one's reasons are right there to inform it. If it was recorded wrong and nothing has leaned on it yet, it can be withdrawn — visibly, with a reason, rather than patched quietly. Want me to look at that record?
 
 Not:
 
@@ -92,7 +92,7 @@ Not:
 
 *"What's t₀?"*
 
-> The moment of commitment — the instant a decision stops being a discussion and becomes something you are doing. Memolok marks it deliberately, because that is where the record seals. Everything in it is fixed as of that moment, and nothing learned afterwards is written back into it.
+> The moment of commitment — the instant a decision stops being a discussion and becomes something you are doing. Memolok marks it deliberately, because that is where the record seals. Everything in it is fixed as of that moment, and nothing learned afterwards is written back into it: what you learn goes into the next decision instead.
 
 *"Isn't this just ADRs with extra steps?"*
 
@@ -128,7 +128,7 @@ Open one. Almost every question resolves to a single file. The middle column is 
 | --- | --- | --- |
 | Why can't I edit a sealed record | Hindsight destroys the evidence the record exists to hold | `references/why-records-are-sealed.md` |
 | Doesn't sealing make us rigid | The opposite: the reasons are kept, so changing course is safe | `references/why-records-are-sealed.md` |
-| So it is permanent the second I commit | No — until something relies on it, it can be withdrawn on the record | `references/retractable-vs-anchored.md` |
+| So it is permanent the second I commit | Its text is; the course is not — a later decision changes it, and until something relies on it, it can even be withdrawn | `references/retractable-vs-anchored.md` |
 | How do I refer to a decision in a document or a ticket | By its number once committed; a draft's handle is for working with your team | `references/retractable-vs-anchored.md` |
 | Can't I just mark it obsolete | Nothing stops being true on its own; someone decided to stop | `references/supersession-and-withdrawal.md` |
 | Only part of it is wrong now | Amend that part; the rest of the decision keeps governing | `references/supersession-and-withdrawal.md` |
@@ -140,7 +140,7 @@ Open one. Almost every question resolves to a single file. The middle column is 
 
 | They asked | The short answer | Load |
 | --- | --- | --- |
-| Where do results go | Outside the record, because the record is frozen | `references/the-wake.md` |
+| Where do results go | Outside the record, so what you expected stays beside what happened | `references/the-wake.md` |
 | When do I check the outcome | Later than you think, and the gap itself is risk | `references/outcome-delay-window.md` |
 | What do I do with the results | Three kinds of surprise, and what a pattern of them means | `references/learning-from-outcomes.md` |
 

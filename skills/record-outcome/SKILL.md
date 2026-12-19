@@ -38,9 +38,9 @@ Load the **`memolok-method`** skill and its `facilitation.md` reference. The Dec
 
 ## The core rule
 
-The decision froze at t₀. The wake is what the world did afterwards, and it is a **separate record**.
+The record sealed at t₀ keeps what was expected, as it was expected. The wake is what the world did afterwards, and it is a **separate record**.
 
-If a decision promised P99 under 200ms and the result was 400ms, you record an outcome saying 400ms. You do **not** edit the expected outcome to say 400ms. The gap between the two is the entire value — erasing it destroys the only evidence of how good the team's forecasting is.
+If a decision promised P99 under 200ms and the result was 400ms, you record an outcome saying 400ms. You do **not** edit the expected outcome to say 400ms. The gap between the two is the entire value — erasing it destroys the only evidence of how good the team's forecasting is. If the gap calls for a different course, that is a new decision (step 6), never an edit.
 
 ## Workflow
 
@@ -110,7 +110,7 @@ A `Violated` result is **evidence for re-evaluation, not an automatic supersessi
 
 - The user wants to act on it → **`record-decision`**; the wake becomes the input for the next fish. Hand over the `observedOutcomeId`: the next analysis takes the wake up by that id, and must not restate it as a Matter
 - They just want it noted → stop; recording it was the point
-- They want to change the original record → **`revise-decision`**, and expect it to be anchored now
+- They want to change the decision → **`revise-decision`**, and expect it to be anchored now
 
 **The successor is often a Rejection, and that is easy to miss.** A `Violated` result frequently means the record's *promise* was wrong rather than the world — the decision shipped and stands, and what needs recording is that the organization declines the commitment it made. That is a **Rejected** record, even while the work it relates to proceeds untouched.
 
@@ -126,7 +126,7 @@ Correct an earlier observation only when it was **wrong at the time it was made*
 
 Recording a wake links it to the source record, which typically makes the record **anchored** (`retractable: false`). After that it is amended or superseded, never uncommitted.
 
-If the user may still want to revise the sealed record, do that **first** — see `revise-decision`.
+That is as it should be: an outcome means the decision acted in the world, so withdrawing it is no longer an honest correction. Only a record sealed in error, before anything acted on it, is uncommitted **first** — see `revise-decision`. Never hold an outcome back to keep a record retractable.
 
 ## Tips
 

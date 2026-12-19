@@ -75,7 +75,7 @@ On transition to `Accepted` or `Rejected` the server records `sealedAt`, keeps t
 
 `hasContext` is `update_MDR`-only — it is not a `create_MDR` parameter — and takes an ordered list of World Fact or prior Observed Outcome ids.
 
-## Post-admission correction
+## Changing course after admission
 
 Two questions, in this order. **How much of the record is wrong** picks the instrument; `retractable` only says whether one of them is still available.
 
@@ -95,7 +95,7 @@ Amend and supersede work at either value. Only Uncommit needs `true`, so read it
 
 A record becomes Anchored four ways. Three the ledger computes for itself: another record's `amends`/`supersedes`/`dependsOn`/`conflictsWith` cites its number, one of its open questions has been settled, or an Observed Outcome was realized from it. Recording a wake therefore usually Anchors the source.
 
-**Amending permanently anchors what you amend.** `conflictsWith` is heavier still: it is symmetric, so both records end up Anchored — *including the one that declares it* — and nothing dissolves the pair.
+**Amending permanently anchors what you amend.** `conflictsWith` reaches further: it is symmetric, so both records end up Anchored — *including the one that declares it* — and nothing dissolves the pair.
 
 The fourth is **declared**, by `anchor_MDR`, and says something outside the ledger cites the record — the ledger cannot see that for itself. It is not inferred from anything you write; you declare it. Form and precondition: the **`memolok-citations`** skill.
 

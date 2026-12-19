@@ -14,6 +14,8 @@ The pack version is independent of the Memolok server's. You install the pack on
 
 - **Your agent can find the decisions most relied on.** Memolok counts every time a decision is anchored, and your agent can list decisions most anchored first. It reads a count as history, never as a sign that a decision can no longer be withdrawn.
 - **Your agent declares a citation once for each file, commit message, document or message that cites a decision.** It still declares before writing, but never twice for the same one, since a repeat would inflate the count.
+- **Your agent anchors decisions already in effect instead of keeping them withdrawable.** Once a decision has been built on or acted on, your agent names it and anchors it, and asks you first only about one just committed that may still have been recorded in error.
+- **Your agent treats your recorded decisions as current practice it can help you change, not as fixed rules.** It reads why a decision was made and offers to keep it or change it with a new decision, and when you commit, it says that only the record's wording is final, never the course.
 
 ## 0.51.0-beta — 2026-12-18
 

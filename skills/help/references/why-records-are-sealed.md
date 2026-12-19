@@ -2,7 +2,7 @@
 
 A decision's effects project forward only. Nothing learned afterwards can travel back and change what was decided, or what was known when it was decided. That is trivially true, and inconvenient enough that professional life is full of habits which quietly deny it.
 
-Memolok marks the moment of commitment and freezes the record's substance there. Three things depend on that freeze.
+Memolok marks the moment of commitment and keeps the record's substance as it stood there. What stays fixed is the account of what was decided and why, not the course itself, which changes whenever you decide it should. Four things depend on that.
 
 ## It protects the decider
 
@@ -24,7 +24,7 @@ A racing car's brakes are not there to make it slow. They are there so the drive
 
 The usual reason to hesitate before overturning an old decision is that nobody remembers why it was made. A fence across a field might be keeping something in, so you leave it standing until you learn why it was put up — Chesterton's fence. That caution is sound but expensive: it is how teams end up living with choices nobody would make today.
 
-Memolok's immutable ledger is meant to answer the questions that caution would be waiting on. The reasons are on the record, as they stood when the decision was made. You can check whether they still hold, and if they do not, change course the same day. The change is a new decision recorded beside the old one; nothing is lost, and the old one needs no defending.
+Memolok's sealed records are meant to answer the questions that caution would be waiting on. The reasons are on the record, as they stood when the decision was made. You can check whether they still hold, and if they do not, change course the same day. The change is a new decision recorded beside the old one; nothing is lost, and the old one needs no defending.
 
 So a sealed record is not a reason to keep doing something. On the contrary: it is what allows you to change course safely at speed — just like the racing car's brakes.
 
