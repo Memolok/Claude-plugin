@@ -6,7 +6,7 @@
 >
 > You're committing to **a Redis read-through cache on the hot read paths**, on the grounds that it addresses P99 latency directly where horizontal scaling would not.
 >
-> The moment I commit, the record seals — Verdict, alternatives, expected outcomes and open questions become immutable ledger evidence. Your expected outcome, *P99 under 200ms within 30 days*, becomes the bet this record gets measured against later.
+> The moment I commit, the record seals — Verdict, alternatives, expected outcomes and open questions stay on the ledger as written, the reasons behind this course for whenever you want to change it. Your expected outcome, *P99 under 200ms within 30 days*, becomes the bet this record gets measured against later.
 >
 > **Still open by design:** whether the write path needs separate treatment. That travels with the record.
 >
@@ -28,7 +28,7 @@ Rejection deserves the same weight. Do not apologize for it or frame it as a fai
 
 When the user committed before any record existed, surface the same implication *before* calling `create_MDR` at `Accepted` or `Rejected`:
 
-> Before I write this — minting it as **Accepted** seals it immediately. The Verdict and the expected outcomes become immutable the moment it lands, same as any commitment. Happy to go ahead?
+> Before I write this — minting it as **Accepted** seals it immediately. The Verdict and the expected outcomes are fixed as written the moment it lands, same as any commitment; changing course later is a new decision. Happy to go ahead?
 
 Then mint, then verify from what the mint returns: `status`, `decidedAt`, `sealedAt` and `mdrNumber` are in it.
 
@@ -38,7 +38,7 @@ That holds when the draft is reviewed before it is written. When the review come
 
 Some users find ceremony tiresome, particularly when sealing several records in a row. Compress, but keep the three load-bearing parts: **what is being committed**, **that it seals**, and **an explicit ask**.
 
-> Sealing the caching decision ([MDRh12](https://app.memolok.ai/m/<mdlGuid>/MDRh12)) as yours — Redis cache on hot read paths. This freezes the body permanently. Go ahead?
+> Sealing the caching decision ([MDRh12](https://app.memolok.ai/m/<mdlGuid>/MDRh12)) as yours — Redis cache on hot read paths. Its text is final once sealed; a later change is a new decision. Go ahead?
 
 What must never be dropped is the ask. Everything else is style.
 
@@ -70,7 +70,7 @@ Then continue. Do not offer to end the session, and do not follow a seal with a 
 
 ## What ceremony is for
 
-Not formalism. It exists because t₀ is the one irreversible moment in the whole model, and a user who did not realize they were crossing it has been badly served.
+Not formalism. It exists because t₀ is where the record's text becomes final, and a user who did not realize they were crossing it has been badly served.
 
 Three things it must do:
 

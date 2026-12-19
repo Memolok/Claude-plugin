@@ -44,13 +44,13 @@ Described by position, because the shape is the point: narrow at the need, wide 
 | **ledger resident** | Committed: accepted, rejected, or superseded. Carries a number and can be cited |
 | **retractable** | Committed, but nothing relies on it yet, so it can still be withdrawn on the record |
 | **uncommit** | The act of withdrawing a retractable decision: it returns to draft, its number may be taken by a later decision, and both the commitment and the withdrawal stay visible. Not an edit — the substance is still not rewritten |
-| **anchored** | Something relies on it. Sealed; course correction now means a new decision. Three kinds of reliance the ledger sees for itself; a citation outside it is **declared**, permanently, by whoever writes the citation |
+| **anchored** | Something relies on it, so it can no longer be withdrawn; changing course is a new decision, as for any committed one. Three kinds of reliance the ledger sees for itself; a citation outside it is **declared**, permanently, by whoever writes the citation |
 | **amend** | To change part of an earlier decision by committing a new one. Everything in the original stays valid **except** what the amendment changes or removes, so you write only the difference. Any partial change counts — tightening a commitment, widening it, adding one, dropping one, or restating what it always meant. Amending counts as relying on the original, so it can no longer be withdrawn on the record afterwards |
 | **supersede** | To withdraw an earlier decision by committing a new one that replaces it. **Nothing** in the original stays valid; only the successor governs, which may say far less than the record it retired. The original stays in the ledger, permanently, at its own moment |
 
 ## Statuses
 
-**New** and **Deliberating** are drafts. **Proposed** is a candidate awaiting formal ratification, used only where governance requires it. **Accepted** and **Rejected** are both commitments, and neither is ever edited; one that nothing relies on yet can still be withdrawn on the record. **Superseded** is what an accepted decision becomes when a later one replaces it.
+**New** and **Deliberating** are drafts. **Proposed** is a candidate awaiting formal ratification, used only where governance requires it. **Accepted** and **Rejected** are both commitments, and neither is ever edited: an accepted one is current practice until a later decision amends or replaces it, and one that nothing relies on yet can still be withdrawn on the record. **Superseded** is what an accepted decision becomes when a later one replaces it.
 
 ## People and access
 

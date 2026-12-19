@@ -1,6 +1,6 @@
 # Memolok
 
-**Memolok is the Decision Record platform**, and this is its plugin for Claude and Claude Code, with experimental support for OpenAI's Codex. Memolok records decisions as Memolok Decision Records: structured, immutable entries capturing the need, the alternatives, and the reasoning behind a choice. Each record lands in your **Memolok Decision Ledger** (**MDL**) and commits to its *expected outcomes* when it is sealed, after which it cannot be edited. What is *observed* later is recorded separately and linked back to the record it tests.
+**Memolok is the Decision Record platform**, and this is its plugin for Claude and Claude Code, with experimental support for OpenAI's Codex. Memolok records decisions as Memolok Decision Records: structured entries capturing the need, the alternatives, and the reasoning behind a choice. Each record lands in your **Memolok Decision Ledger** (**MDL**) and commits to its *expected outcomes* when it is sealed, after which it cannot be edited: changing course is a new record that amends or replaces it, with the old reasoning still there to inform the change. What is *observed* later is recorded separately and linked back to the record it tests.
 
 Architecture Decision Records inspired the idea but stayed semi-structured and software-only. Memolok generalizes the same discipline, a Decision Record, to any decision an organization or its AI agents need to remember why.
 
