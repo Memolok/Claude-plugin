@@ -30,6 +30,8 @@ Amending a decision is a form of relying on it, so amending a decision anchors i
 
 Whether a specific record is still retractable is a fact the ledger computes rather than a judgment call. Read it before promising anyone that something can be taken back.
 
+Memolok also counts how many times each decision has been anchored, and shows the count beside its status to anyone who may read the ledger's observed outcomes, so the decisions most relied on can be found first. The count is history, not state: it never goes down, so a decision whose only reliance was later withdrawn can read *anchored twice so far* and still be retractable. Whether it is anchored now is the retractable reading, never the count.
+
 ## Referring to a decision from outside
 
 A committed decision is referred to by its number, such as `MDR-7`, and wherever a reader cannot tell which ledger is meant, by its address: `https://app.memolok.ai/m/<ledger>/MDR-7`. The address opens the decision for anyone who can read that ledger, once they sign in, and tells everyone else nothing — not even whether it exists.

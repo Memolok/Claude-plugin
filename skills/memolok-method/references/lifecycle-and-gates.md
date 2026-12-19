@@ -99,6 +99,8 @@ A record becomes Anchored four ways. Three the ledger computes for itself: anoth
 
 The fourth is **declared**, by `anchor_MDR`, and says something outside the ledger cites the record — the ledger cannot see that for itself. It is not inferred from anything you write; you declare it. Form and precondition: the **`memolok-citations`** skill.
 
+**Every anchoring is also counted**, by type, in `get_MDR`'s `anchors` (`tools-catalog.md`). A count is history, not state: it never falls, not even when what anchored the record is uncommitted, so a record can carry one and read `retractable: true`. Route on `retractable`, never on a count.
+
 ## Graph edges on staged records
 
 `amends`, `supersedes`, `dependsOn` and `conflictsWith` take arrays of admitted `mdrNumber`s. Author them while the record is staged; once it is a resident, the field is refused, and that includes sending an empty `[]` — presence is what is refused, because clearing an edge after admission would undo something the ledger has published.

@@ -12,7 +12,8 @@ The pack version is independent of the Memolok server's. You install the pack on
 
 ## Unreleased
 
-*Everything that has landed has shipped. This section is a placeholder.*
+- **Your agent can find the decisions most relied on.** Memolok counts every time a decision is anchored, and your agent can list decisions most anchored first. It reads a count as history, never as a sign that a decision can no longer be withdrawn.
+- **Your agent declares a citation once for each file, commit message, document or message that cites a decision.** It still declares before writing, but never twice for the same one, since a repeat would inflate the count.
 
 ## 0.51.0-beta — 2026-12-18
 

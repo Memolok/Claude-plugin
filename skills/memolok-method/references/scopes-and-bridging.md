@@ -38,7 +38,7 @@ Practically, this means bridging is just `admit_world_fact` in the receiving led
 
 Memolok witnesses those links; it is not the repository.
 
-**The first direction is declarable.** `anchor_MDR` records that something outside the ledger cites a record — its kind only, never its location — which is what stops an Uncommit releasing the number the citation names. It is asserted by whoever writes the citation, not detected. Form and precondition: the **`memolok-citations`** skill.
+**The first direction is declarable.** `anchor_MDR` records that something outside the ledger cites a record — its kind, never its location — which is what stops an Uncommit releasing the number the citation names. It is asserted by whoever writes the citation, not detected. Form and precondition: the **`memolok-citations`** skill.
 
 > **Not built yet.** The second direction, and freezing a cited artifact at t₀.
 
