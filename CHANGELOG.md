@@ -12,7 +12,7 @@ The pack version is independent of the Memolok server's. You install the pack on
 
 ## Unreleased
 
-*Everything that has landed has shipped. This section is a placeholder.*
+- **Your agent links each part of a decision it names in a reply.** An alternative, expected outcome or open question shows as its own id, clickable, beside a link to its decision, and stays clickable in code font. This is for replies to you only: files and text drafted for them keep their own citation rules.
 
 ## 0.52.0-beta — 2026-12-19
 
