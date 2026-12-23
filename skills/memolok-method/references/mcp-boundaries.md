@@ -17,17 +17,17 @@
 | Matter intake | `register_matter`, `replace_matter` (whole, while nothing has taken it up; its creator, or an admin/owner) |
 | Matter reads | `get_matter` (one, whole), `discover_matters` (the ledger's matters as prose, each with its summary, subjects and who took it up) |
 | Analysis, Path A and B | `create_analysis` |
-| Analysis reads | `get_analysis` (point read) |
+| Analysis reads | `get_analysis` (point read), `get_taken_up_by` (the analyses that took up one matter, world fact or observed outcome) |
 | Analysis inputs (matter, world fact or observed outcome), after conclusion | `attach_analysis_reference`, `retract_analysis_reference` (admin/owner) |
 | Reopen a concluded analysis | `reopen_analysis` (admin/owner; refused once a produced record is committed) |
 | Expert mint | `create_MDR` |
-| Record reads | `get_MDR` (one, what it decided), `get_MDR_details` (one, whole: why and how), `discover_MDRs` (the ledger's records as prose, each with its summary, status, handle and decision date) |
+| Record reads | `get_MDR` (one, what it decided), `get_MDR_details` (one, whole: why and how), `discover_MDRs` (the ledger's records as prose, each with its summary, status, handle and decision date; or the sealed ones citing one fact or outcome, or depending on one record) |
 | Staged patch, including `hasContext` | `update_MDR` |
 | Lifecycle transition | `transition_MDR_status` |
 | Uncommit a retractable record | `uncommit_MDR` (admin/owner) |
 | Declare an external citation | `anchor_MDR` (member; permanent, and it makes an Uncommit impossible) |
-| World almanac | `admit_world_fact`, `get_world_fact` (one, whole), `discover_world_facts` (the almanac as prose, each fact with its summary and what it corrects) |
-| Wake | `record_observed_outcome`, `get_observed_outcome` (one, whole), `discover_observed_outcomes` (a ledger's wake as prose, each with its summary and recorded result) |
+| World almanac | `admit_world_fact`, `get_world_fact` (one, whole), `discover_world_facts` (the almanac as prose, each fact with its summary and what it corrects; or what corrected one entry) |
+| Wake | `record_observed_outcome`, `get_observed_outcome` (one, whole), `discover_observed_outcomes` (a ledger's wake as prose, each with its summary and recorded result; or what corrected one entry) |
 | Learning delta, one record | `get_MDR_learning_delta` |
 | Working notes | `create_scratchpad`, `get_scratchpad` (one, whole), `replace_scratchpad`, `delete_scratchpad`, `discover_scratchpads` (a ledger's notes as prose, each with the title and summary Memolok derived for it) |
 | Feedback to Memonos, the team behind Memolok | `submit_feedback`, `get_feedback`, `list_feedback` (the user's own reports, newest first), `update_feedback` — see the `send-feedback` skill |
@@ -62,7 +62,7 @@ Re-analysis, by contrast, **is** available: open a second analysis over the same
 | Open-question settlement registry queries |
 | Automatic supersession on a `Violated` result |
 
-`get_MDR_learning_delta` covers one record at a time. For anything portfolio-wide, read with `discover_MDRs` and reason in conversation — do not claim the ledger surfaced it.
+**One entry at a time has lookups**: what cites it, depends on it, corrected it or took it up (`tools-catalog.md`). They say which entries name it, never which are affected. `get_MDR_learning_delta` covers one record at a time. For anything portfolio-wide, read with `discover_MDRs` and reason in conversation — do not claim the ledger surfaced it.
 
 ### Confirming a consent
 

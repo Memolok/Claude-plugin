@@ -33,7 +33,7 @@ The result is that the causal chain never breaks. You never find a decision that
 
 There is a failure mode on the other side. After a decision has been superseded, or after a fact it depended on turns out to have been wrong, later reasoning can still treat the dead anchor as live — someone is still designing around a constraint that no longer exists. This is a **stale constraint**, and it is worth naming because it is invisible from inside the conversation where it happens.
 
-> **Not built yet.** Memolok does not scan the ledger for stale constraints. Superseding a decision records the withdrawal accurately, but noticing that a later decision still leans on the retired one is currently a human job.
+> **Not built yet.** Memolok does not scan the ledger for stale constraints. Superseding a decision records the withdrawal accurately, and your agent can list the decisions recorded as depending on the retired one, but noticing that one still leans on it is currently a human job.
 
 ---
 

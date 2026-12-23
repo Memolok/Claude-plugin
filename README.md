@@ -22,6 +22,7 @@ Start with `/memolok:start`, or just describe a decision you are making. If you 
 | `/memolok:revise-decision` | Amend, uncommit, supersede, or settle an earlier open question |
 | `/memolok:record-outcome` | Record what actually happened, against what was promised |
 | `/memolok:manage-almanac` | Admit the world facts your decisions reason from |
+| `/memolok:review-almanac` | Check whether those facts still hold, and which decisions rest on one that does not |
 | `/memolok:manage-notes` | Scratchpad management: save, find and destroy working notes |
 | `/memolok:revise-intent` | Say what a ledger is for, or update it when the focus shifts |
 | `/memolok:sharing-and-privacy` | Invite someone to read a ledger, leave one, or take your name off it for good |

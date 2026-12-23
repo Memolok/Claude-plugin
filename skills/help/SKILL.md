@@ -188,6 +188,7 @@ Any question about a word lands here. Both files, if the question is both.
 | Seal one as Accepted or Rejected | **`commit-decision`** |
 | Park something without deciding anything about it | **`save-matter`** |
 | Admit a fact their decisions rest on | **`manage-almanac`** |
+| Find out which facts no longer hold, and what rested on them | **`review-almanac`** |
 | Keep, find or bin a working note | **`manage-notes`** |
 | Record what actually happened afterwards | **`record-outcome`** |
 | Amend, withdraw, supersede, or settle an earlier open question | **`revise-decision`** |
