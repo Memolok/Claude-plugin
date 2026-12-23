@@ -32,7 +32,7 @@ This produces a specific and useful signal. A decision that relied on a fact whi
 
 Note the precision: a polluted premise means the fact was wrong at the time. The world merely moving on is ordinary change, and a decision made correctly under conditions that no longer hold is not polluted. It may still deserve revisiting, which is **decision decay** — the slow erosion of decision quality by a shifting world and nobody's attention.
 
-> **Not built yet.** Admitting facts and recording corrections works today. Memolok does not yet scan the ledger to tell you which decisions relied on a fact that was later corrected, or which have decayed. The links are recorded faithfully, so the answer is recoverable by reading — but nothing surfaces it for you. Nor can it yet tell you whether a given fact has since been corrected: a correction names the fact it replaces, and the old fact does not point forward to it.
+> **Not built yet.** Admitting facts and recording corrections works today. Memolok does not yet scan the ledger to tell you which decisions relied on a fact that was later corrected, or which have decayed. The links are recorded faithfully, and your agent can follow them when you ask for a review — but nothing raises it unasked. For one fact at a time you can look yourself: its page in the portal lists the decisions that cite it and what corrected it, if anything did.
 
 ## Why it outlives the people
 
@@ -42,4 +42,4 @@ Without it, that walks out of the door with them, and one person quietly remains
 
 ---
 
-When they want to admit or review a fact: **`manage-almanac`**.
+When they want to admit, look up or correct a fact: **`manage-almanac`**. When they want to know which facts no longer hold, and which decisions rested on them: **`review-almanac`**.

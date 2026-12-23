@@ -1,7 +1,7 @@
 ---
 name: review-ledger
 description: >-
-  Answer what a Memolok ledger already holds: decisions and their status, questions left open, matters nobody has picked up, how decisions turned out, what the ledger says it is for. Use when the user asks "what did we decide about X", "what's still open", "what is waiting to be looked at", "how did that turn out", or wants records listed by status. Also use before acting on any claim that the ledger is missing something (importing material, checking whether a decision is already recorded, working out what is still worth recording), including when the ledger is one input among several in a larger task. Load it even when the `memolok:ledger-scout` agent does the reading. Their own notes → `manage-notes`.
+  Answer what a Memolok ledger already holds: decisions and their status, questions left open, matters nobody has picked up, how decisions turned out, what the ledger says it is for. Use when the user asks "what did we decide about X", "what's still open", "what is waiting to be looked at", "how did that turn out", or wants records listed by status. Also use before acting on any claim that the ledger is missing something (importing material, checking whether a decision is already recorded, working out what is still worth recording), including when the ledger is one input among several in a larger task. Load it even when the `memolok:ledger-scout` agent does the reading. Their own notes → `manage-notes`; whether what decisions rest on is still true → `review-almanac`.
 argument-hint: "[status | topic]"
 ---
 
@@ -71,6 +71,8 @@ Everything else on this journey — a topic search, the open-question sweep, an 
 | Why a matter was dismissed | `get_analysis(mdlGuid, analysisId)` |
 | What a record's reasoning took up | `get_MDR` for `analysisId`, then `get_analysis` |
 | Premises the ledger reasons from | `discover_world_facts(mdlGuid)` |
+| Which records cite a fact or an outcome, or depend on a record | `discover_MDRs(mdlGuid, hasContext: "wf_…")`, `discover_MDRs(mdlGuid, dependsOn: "MDR-7")`; sealed records only |
+| What a fact or an outcome led to | `get_taken_up_by(mdlGuid, motivatedBy: "wf_…")` |
 | What happened after a decision | `discover_observed_outcomes(mdlGuid, mdr?)` |
 | Promises versus reality for one record | `get_MDR_learning_delta(mdlGuid, mdr)` |
 | Who created or changed an entry, or which roles a record named when sealed | `get_provenance(kind, mdlGuid, entry)` |
@@ -106,6 +108,7 @@ Not a table dump the user has to read for themselves. The *grounds* in that answ
 - The ledger's stated purpose is stale or missing → **`revise-intent`**
 - They want to seal something staged → **`commit-decision`**
 - Something is genuinely undecided → **`record-decision`**
+- They wonder whether the reasons behind a decision still hold → **`review-almanac`**
 - Parked bait is worth picking up → **`record-decision`**, which sharpens it
 - The answer feeds a document, code or a message → **`memolok-citations`** owns the form and the anchor; a staged record goes there only as a paraphrase of its head Claim
 
@@ -142,7 +145,7 @@ It is **not** evidence of what was decided. If someone asks what was decided abo
 
 More than one entry is normal, not a defect: a matter can be taken up by several analyses.
 
-`takenUpBy` exists on matters only, though a world fact or observed outcome can equally be an analysis input — see *What the ledger cannot tell you* below before answering "what did this fact lead to?".
+A world fact or an observed outcome can equally be an analysis input: `get_taken_up_by` answers the same for those.
 
 **Answer with what the records decided, and do not claim any one of them was "for" this matter** — an analysis produces records for the reasoning as a whole, and one of them may exist because of something no raiser mentioned. Say what was decided and let the user draw the link. Call `get_analysis` only when asked *why* — fetching it per matter turns one review into a dozen calls.
 
@@ -178,7 +181,7 @@ Ledger residents only; a staged record has made no bets yet.
 
 ## What the ledger cannot tell you
 
-> **Not built yet.** No tool exists for impact analysis, decision-decay or polluted-premise detection, stale-constraint review, cross-record open-question queries, or portfolio-wide outcome latency. Nor for reading an analysis input backwards: `get_matter` returns `takenUpBy`, but a world fact or an observed outcome cannot report which analyses took *it* up.
+> **Not built yet.** No tool exists for impact analysis, decision-decay or polluted-premise detection, stale-constraint review, cross-record open-question queries, or portfolio-wide outcome latency. The lookups above say which entries name one entry, never which of them it affects.
 
 **Delegating a sweep moves its cost; it does not turn it into a query.** A scout reads and reasons exactly as you would, in a context you do not have to pay for. Nothing above becomes available because one was used.
 

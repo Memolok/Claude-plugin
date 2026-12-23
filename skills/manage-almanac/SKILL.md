@@ -140,7 +140,9 @@ An ordered list of world fact and prior observed outcome ids from the same ledge
 
 Do this **before** committing. There is no way to add context afterwards, and a record whose premises were never cited cannot later be found when one of those premises turns out to be wrong.
 
-> **Not built yet.** Asking which records rested on a premise that has since been corrected — *polluted premises*, decision decay — has no tool. You can answer it by reading `hasContext` across records, but say that you read it rather than implying the ledger computed it. Nor is there a lookup from a fact to the fact correcting it, or a read that returns only facts still current.
+For one fact, `discover_MDRs(hasContext: "<id>")` lists the sealed records citing it, and `discover_world_facts(correctsFact: "<id>")` what corrected it; if that is empty, ask `discover_observed_outcomes` the same.
+
+> **Not built yet.** Nothing reports *polluted premises* or decision decay by itself, and no read returns only facts still current. The **`review-almanac`** skill finds the decisions a failed premise left behind; which ones are affected is its reading, never something the ledger computed.
 
 ## Tips
 

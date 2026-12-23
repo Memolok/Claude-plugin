@@ -14,6 +14,12 @@ The pack version is independent of the Memolok server's. You install the pack on
 
 *Everything that has landed has shipped. This section is a placeholder.*
 
+## 0.53.0-beta — 2026-12-23
+
+- **Ask your agent whether the world has moved under your decisions**, with `/memolok:review-almanac`. It checks the facts your ledger reasons from, or takes one change you name, and finds the decisions that rested on something no longer true, or never true, and were not revisited since. Decisions that said when to look at them again come first. It changes no decision or fact until you choose what to do about each finding.
+- **Your agent can look up what rests on an entry**: which decisions cite a fact or an observed outcome, which depend on a decision, what corrected a fact or an outcome, and which analyses took one up. Ask *"what did we decide because of this?"* and it no longer has to read the whole ledger to answer.
+- **Your agent links each part of a decision it names in a reply.** An alternative, expected outcome or open question shows as its own id, clickable, beside a link to its decision, and stays clickable in code font. This is for replies to you only: files and text drafted for them keep their own citation rules.
+
 ## 0.52.0-beta — 2026-12-19
 
 - **Your agent can find the decisions most relied on.** Memolok counts every time a decision is anchored, and your agent can list decisions most anchored first. It reads a count as history, never as a sign that a decision can no longer be withdrawn.

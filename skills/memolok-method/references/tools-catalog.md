@@ -145,9 +145,11 @@ Same parameters and rule as `get_MDR`. Returns the whole record: `get_MDR`'s fie
 
 ### `discover_MDRs`
 
-Shared discovery params, plus `status` (string, optional; an unknown value is refused by name) and `order` (string, optional; only `anchors`). Ledger order: by number, then handle. `order: "anchors"` lists the most anchored records first, then the usual order — the way to find the records most relied on; it is refused `access-denied` to a caller who may not read observed outcomes. Per record: a heading, `MDR-7 (handle 11)` or `MDRh12 (staged — no number yet)`, `Decided:` (`decidedAt`, when the decision was made — absent while staged, and removed by an Uncommit), `Status:` (noting a retractable record and, where counted and visible to you, how many times it was anchored so far: `(retractable; anchored once so far)` is uncommit-eligible now, whatever the count), `Created by:`, the terms it names, its summary and an excerpt of its head Claim.
+Shared discovery params, plus `status` (string, optional; an unknown value is refused by name) and `order` (string, optional; only `anchors`). Ledger order: by number, then handle. `order: "anchors"` lists the most anchored records first, then the usual order — the way to find the records most relied on; it is refused `access-denied` to a caller who may not read observed outcomes. `hasContext` and `dependsOn` are below. Per record: a heading, `MDR-7 (handle 11)` or `MDRh12 (staged — no number yet)`, `Decided:` (`decidedAt`, when the decision was made — absent while staged, and removed by an Uncommit), `Status:` (noting a retractable record and, where counted and visible to you, how many times it was anchored so far: `(retractable; anchored once so far)` is uncommit-eligible now, whatever the count), `Created by:`, the terms it names, its summary and an excerpt of its head Claim.
 
 **Search covers the whole fish** — Claim, Verdict, alternatives, deliberation facts, expected outcomes, open questions — so a hit can look unrelated to its heading; the match window shows where it came from. **`Rejected` is a sealed commitment not to proceed and `Superseded` means a later record replaced this one**; neither is an unfinished record.
+
+**`hasContext` and `dependsOn` list the records that name an entry**, never what a record names. `hasContext: "wf_…"` or `"oo_…"` → the records citing it as context; `dependsOn: "MDR-7"` or `"MDRh7"` → the records depending on it, where `update_MDR`'s field of that name takes numbers and points the other way. One entry each; they combine with each other and with the rest. **Sealed records only**, so a staged `status` beside them finds nothing. Empty means no sealed record named it, not that nothing rests on it.
 
 ### `get_matter`
 
@@ -170,13 +172,15 @@ Shared discovery params, plus `untaken` (bool, optional): `true` is the unproces
 
 ### `discover_world_facts`
 
-Shared discovery params. Admission order, oldest first. Per fact: a heading, its id, `Admitted:`, subjects, summary, and `Corrects:` where it corrects an earlier fact.
+Shared discovery params, plus `correctsFact` (optional). Admission order, oldest first. Per fact: a heading, its id, `Admitted:`, subjects, summary, and `Corrects:` where it corrects an earlier fact.
 
-**The almanac only ever grows.** A corrected fact stays beside the one correcting it, there is no live-facts-only filter, and `Corrects:` says what an entry replaced, never whether it *was* replaced — nothing can yet answer that. Do not present an old premise as current merely because it came back.
+**The almanac only ever grows.** A corrected fact stays beside the one correcting it, there is no live-facts-only filter, and `Corrects:` says what an entry replaced, never whether it *was* replaced. Do not present an old premise as current merely because it came back.
+
+**`correctsFact: "<id>"` asks whether a World Fact or Observed Outcome was corrected**: it lists the one entry that corrects it, if any. The corrector is of either kind, so an empty page here means asking `discover_observed_outcomes` the same. A premise the world moved away from has no corrector.
 
 ### `discover_observed_outcomes`
 
-Shared discovery params, plus `mdr` (`MDRh7` or `MDR-7`, optional), which narrows to one record's wake. Observation order, oldest first. Per outcome: a heading, its id, the record it was realized from in both keys, how it was discovered, `testResult` where it tests a promise, `Observed:`, `Created by:`, subjects and summary.
+Shared discovery params, plus `mdr` (`MDRh7` or `MDR-7`, optional), which narrows to one record's wake, or `correctsFact`, as on `discover_world_facts`; the two together are refused. Observation order, oldest first. Per outcome: a heading, its id, the record it was realized from in both keys, how it was discovered, `testResult` where it tests a promise, `Observed:`, `Created by:`, subjects and summary.
 
 **The heading never judges the decision**: the derivation sees the observer's claim alone, not the expectation the entry tests. Whether a promise held is `testResult`, nothing else.
 
@@ -191,7 +195,16 @@ Returns `{ id, mdlGuid, references, producesDecision, analysisRationale, perform
 
 Each entry in `references` is `{ motivatedBy, created, late }`. **`motivatedBy` carries its own kind in its prefix** — `mt_` a Matter, `wf_` a World Fact, `oo_` an Observed Outcome — so nothing has to be read alongside it to know what it addresses. It is **`null` where the input has been deleted**: the reference still says an input was taken up and when, and can no longer say which. A reference has no id of its own; it is addressed by the `{ analysisId, motivatedBy }` pair. `late` true means the input was attached after `concludedAt`, so the rationale does not account for it; **`null` means unanswerable** — a backfilled reference with no date, or an analysis with no conclusion — and never "not late".
 
-Point read; there is no `list_analyses`. Reach it by `analysisId` from `get_matter` or `get_MDR`.
+Point read. Reach it by `analysisId` from `get_matter`, `get_MDR` or `get_taken_up_by`.
+
+### `get_taken_up_by`
+
+| Param | Type | Required |
+| --- | --- | --- |
+| `mdlGuid` | string | yes |
+| `motivatedBy` | string: `mt_`, `wf_` or `oo_` id | yes |
+
+*What did this lead to?*, asked of a matter, a World Fact or an Observed Outcome. Returns `{ takenUpBy, total }`, each entry as in `get_matter`'s `takenUpBy`: the first 100, with no paging. `[]` means no analysis took it up; a record may still cite it as context, which `discover_MDRs`' `hasContext` answers.
 
 ### `get_world_fact`
 
