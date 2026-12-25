@@ -12,6 +12,10 @@ The pack version is independent of the Memolok server's. You install the pack on
 
 ## Unreleased
 
+*Everything that has landed has shipped. This section is a placeholder.*
+
+## 0.53.1-beta — 2026-12-26
+
 - **Your agent looks before it repeats a change that Memolok could not confirm.** When a change was sent and no answer came back, it no longer tells you that nothing was recorded. It checks whether the change is there, and repeats it only if it is not.
 
 ## 0.53.0-beta — 2026-12-23
