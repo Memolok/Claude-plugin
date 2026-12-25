@@ -46,13 +46,14 @@ The key distinction: **not authenticated** is a connection problem, while **not 
 
 ## An error carrying a reference
 
-Several replies quote a `mrq_…` reference. They mean different things, and only one must not be repeated.
+Several replies quote a `mrq_…` reference. They mean different things, and two must not simply be repeated.
 
 | Reply | What to do |
 | --- | --- |
 | `Invalid arguments for this tool: …` followed by field names | Your call was malformed. Fix the named fields and call again |
-| `Memolok's data service is temporarily unavailable. Try again shortly.` | An outage; nothing was written. Repeat the same call after a short pause |
+| `Memolok's data service is temporarily unavailable. Try again shortly.` | An outage. Repeat the same call after a short pause |
 | `This change to the Memolok Decision Record was only partly made: …` | Part of a status change or an uncommit landed. Repeat the identical call to complete it |
+| `Memolok did not confirm this change, and it may have been made. …`, `Memolok's data service is temporarily unavailable, and this change may have been made all the same. …` | Nothing says what became of the change. Look whether it is there before repeating the call: `write-failures.md` in `memolok-method` |
 | `Memolok hit an internal error and could not complete this request.` | Something failed on the server. **Do not retry, and do not diagnose** |
 
 The internal-error reply is deliberately empty of detail — the server keeps the cause in its own logs and hands out only the reference. There is nothing in the message to reason from, so an explanation built on it would be invented. Say plainly that the operation failed, give the user the reference verbatim, and offer to continue with something else. An administrator can resolve a reference to the exact failure.

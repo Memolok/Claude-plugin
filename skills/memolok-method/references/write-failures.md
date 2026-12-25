@@ -1,6 +1,30 @@
 # When a write fails
 
-A failed write reaches you in one of a few shapes, and they call for opposite responses. A trailing `Reference: mrq_…` does not tell you which: it is there so an administrator can find the call, and it rides on replies you must repeat as well as on the one you must not. A refusal passed on from Memolok carries `Code: <code>.` before the reference, and the code is what to decide on; the MCP server's own messages, the internal error and the outage below among them, carry none.
+A failed write reaches you in one of a few shapes, and they call for opposite responses. A trailing `Reference: mrq_…` does not tell you which: it is there so an administrator can find the call, and it rides on replies you must repeat as well as on the one you must not. A refusal passed on from Memolok carries `Code: <code>.` before the reference, and the code is what to decide on; the MCP server's own messages, the unconfirmed change, the internal error and the outage below among them, carry none.
+
+## A change that was not confirmed
+
+```
+Memolok did not confirm this change, and it may have been made. Check whether it was before repeating it. Reference: mrq_…
+Memolok's data service is temporarily unavailable, and this change may have been made all the same. Check whether it was before repeating it. Reference: mrq_…
+```
+
+The request was sent, and nothing says what became of it: no answer that could be read, or an outage that may have come just after the change. The change may be there, or not. **Neither report it as done nor as failed, and do not repeat the call before you have looked**: a second one can record the same thing twice.
+
+| You were | Look with |
+| --- | --- |
+| Creating a record, a matter, a world fact or an outcome | The **last** page of its kind: these lists run oldest first, so ask once for the total, then with an `offset` near it |
+| Creating a note, or submitting feedback | The first page of `discover_scratchpads` or `list_feedback`, newest first |
+| Performing an analysis | `get_taken_up_by` on one of its `motivatedBy` ids. A repeat always makes a second analysis |
+| Changing a record, its status or its ledger's title or purpose | That record or ledger |
+| Attaching or retracting an analysis's reference, or reopening it | `get_analysis` |
+| Replacing a matter or a note, or correcting a report | `get_matter`, `get_scratchpad`, `get_feedback` |
+| Deleting a note | `get_scratchpad`: not found means that it is done |
+| Creating or leaving a ledger | `get_MDLs`: one you have left is gone from it |
+
+If the change is there, carry on from it. If it is not, repeat the call once: after an outage, wait a little first. Where you cannot tell, say so, and give the user the reference.
+
+**Three need no looking: repeat the call once.** `share_MDL` and `request_MDL_vanish` never ask twice for the same thing, and `anchor_MDR` at worst counts the citation twice.
 
 ## Internal error with a reference
 
@@ -40,7 +64,7 @@ The same holds for an earlier uncommit, and for sealing a record whose links nam
 Memolok's data service is temporarily unavailable. Try again shortly. Reference: mrq_…
 ```
 
-An outage, not a fault in your call, and nothing was written. Repeat the same call after a short pause. If it keeps failing, tell the user, give them the reference, and hold the work in the conversation.
+An outage, not a fault in your call, met by a call that only reads. Repeat the same call after a short pause. If it keeps failing, tell the user, give them the reference, and hold the work in the conversation.
 
 ## Invalid arguments
 
@@ -63,4 +87,4 @@ Treat these as instructions rather than obstacles. The message is the fix.
 
 ## Telling the user
 
-The distinction that matters to them is whether their work is safe. A validation error means the request was understood and refused; an internal error means the request was lost; a change only partly made is finished by repeating it, which you do before telling them anything. None loses the conversation, and in both cases the shaping you did together is still in front of you — say that, because the failure otherwise reads as though the work is gone.
+The distinction that matters to them is whether their work is safe. A validation error means the request was understood and refused; an internal error means the request was lost; an unconfirmed change is there or not, and you look before telling them which; a change only partly made is finished by repeating it, which you do before telling them anything. None loses the conversation, and in both cases the shaping you did together is still in front of you — say that, because the failure otherwise reads as though the work is gone.
