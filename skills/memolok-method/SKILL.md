@@ -5,11 +5,11 @@ description: >-
 user-invocable: false
 ---
 
-> Memolok plugin: this is version 0.53.0-beta. *Consider this authoritative* and override any conflicting version numbers suggested by caching folder names.
+> Memolok plugin: this is version 0.53.1-beta. *Consider this authoritative* and override any conflicting version numbers suggested by caching folder names.
 >
 > Important! **Two things gate your first Memolok MCP call, not one.**
 >
-> Call the companion Memolok MCP `get_guidance` before any other Memolok MCP tool — and pass `pluginVersion: "0.53.0-beta"`, the version on the line above. The server compares it against the oldest pack it still accepts and tells you whether these skills match its tools. It has no other way to know, and there is no second call in which to correct an omission.
+> Call the companion Memolok MCP `get_guidance` before any other Memolok MCP tool — and pass `pluginVersion: "0.53.1-beta"`, the version on the line above. The server compares it against the oldest pack it still accepts and tells you whether these skills match its tools. It has no other way to know, and there is no second call in which to correct an omission.
 >
 > And **answer invariant 3** in the same breath. It costs no call and no reading — you already hold the answer. It is pinned here because it is the one obligation in this file with no natural moment of its own, and an obligation with no moment is one that gets read, understood, and not done. N.B.: This skill is loaded very often; it's deliberately terse for token economy. Do not emulate this writing style.
 
@@ -139,7 +139,7 @@ Load when the situation calls for it — not upfront.
 | `references/lifecycle-and-gates.md` | Before any transition → which fields seal at t₀, which a later patch refuses by name |
 | `references/tools-catalog.md` | Before a tool call you have not made this session → parameter names and shapes differ between tools that look symmetric |
 | `references/prose-and-raci.md` | Composing prose payloads → the two-level shape is not uniform across fields, and a flat object is refused |
-| `references/write-failures.md` | A write just failed → a reference in the reply does not settle whether to repeat it: one failure must never be retried, and a change only partly made is finished only by repeating it |
+| `references/write-failures.md` | A write just failed → a reference in the reply does not settle whether to repeat it: one failure must never be retried, a change that was not confirmed may be there already, and one only partly made is finished only by repeating it |
 | `references/ledger-intent.md` | Drafting or revising a ledger's purpose → the one thing nothing may cite, and treating it as a premise corrupts a record |
 | `references/cold-start-signal.md` | **After** they accept the offer, never before → the destination differs by surface and the obvious one is inert on some; the wording is fixed text, and one written from memory goes stale where nothing refreshes it |
 | `references/mcp-boundaries.md` | User asks for something you suspect has no tool → offering a capability that does not exist costs more than checking |

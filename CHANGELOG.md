@@ -14,6 +14,10 @@ The pack version is independent of the Memolok server's. You install the pack on
 
 *Everything that has landed has shipped. This section is a placeholder.*
 
+## 0.53.1-beta — 2026-12-25
+
+- **Your agent looks before it repeats a change that Memolok could not confirm.** When a change was sent and no answer came back, it no longer tells you that nothing was recorded. It checks whether the change is there, and repeats it only if it is not.
+
 ## 0.53.0-beta — 2026-12-23
 
 - **Ask your agent whether the world has moved under your decisions**, with `/memolok:review-almanac`. It checks the facts your ledger reasons from, or takes one change you name, and finds the decisions that rested on something no longer true, or never true, and were not revisited since. Decisions that said when to look at them again come first. It changes no decision or fact until you choose what to do about each finding.

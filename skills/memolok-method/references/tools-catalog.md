@@ -573,7 +573,7 @@ Owner-only, no time limit. Patchable: `title`, `kind`, `report`, `userVerbatim`,
 
 ## Common errors
 
-**A refusal names its code.** Every refusal passed on from Memolok reads as its sentence, then `Code: <code>.`, then `Reference: mrq_….` where there is one: `You are this Memolok Decision Ledger's last owner: … Code: last-owner.` Decide from the code, never from the sentence's words, and quote the sentence to the person. Messages the MCP server writes itself (an outage, an internal error, a refused sign-in, invalid tool arguments) carry no code: `write-failures.md`.
+**A refusal names its code.** Every refusal passed on from Memolok reads as its sentence, then `Code: <code>.`, then `Reference: mrq_….` where there is one: `You are this Memolok Decision Ledger's last owner: … Code: last-owner.` Decide from the code, never from the sentence's words, and quote the sentence to the person. Messages the MCP server writes itself (an outage, an unconfirmed change, an internal error, a refused sign-in, invalid tool arguments) carry no code: `write-failures.md`.
 
 **A specific code decides what you do**, whatever the sentence says; the first table. **`invalid-request` and `not-found` are generic on purpose**: Memolok deliberately does not tell their cases apart by code. For those, and only those, read the sentence and correct the call; the second table explains each sentence.
 
