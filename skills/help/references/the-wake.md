@@ -18,7 +18,7 @@ When an observation bears on something you committed to, it records a result aga
 
 The wake follows the same discipline as the fish. What was observed — the fact, the result, how it was discovered, which decision it belongs to — cannot be edited after the fact.
 
-When a new observation contradicts an earlier one because **the world changed**, record a new observation with its own date. Both stay. The same expectation can end up satisfied in March and violated in September after a regression, and neither erases the other — that sequence *is* the information.
+When a new observation contradicts an earlier one because **the world changed**, record a new observation with its own date, and say that it *updates* the earlier one. Both stay. The same expectation can end up satisfied in March and violated in September after a regression, and neither erases the other — that sequence *is* the information.
 
 Correcting a fact is a different act, reserved for when the earlier reading was **wrong at the time it was taken**, not merely overtaken by events. Confusing the two is how a ledger loses its memory of what actually happened.
 

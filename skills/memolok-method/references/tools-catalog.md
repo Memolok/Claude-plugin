@@ -38,7 +38,7 @@ Never invent either value. Never address a record tool by a raw database id.
 
 Every kind can be told apart by its prefix. Bodies are Crockford base32 — the ten digits and the letters except `I`, `L`, `O`, `U` — lowercase on the wire, and a hyphen is refused rather than ignored. **Never construct, truncate, complete or pattern-match one.** Pass back exactly what you were handed.
 
-**An id exists only once the call that creates it has returned.** Anything that cites an entry, whether a reference field (`motivatedBy`, `hasContext`, `correctsFact`, `tests`) or an id written into prose, goes out after that reply and uses the value it carries: never in the same parallel batch, never with a stand-in to fix later. A reference field refuses an unknown id; prose is not checked, and a Matter is frozen once anything takes it up. A record's handle and number follow the same rule. Ids you name yourself (`alt-`, `eo-`, `oq-`) are yours to choose. Code, commits and documents: `memolok-citations`.
+**An id exists only once the call that creates it has returned.** Anything that cites an entry, whether a reference field (`motivatedBy`, `hasContext`, `correctsFact`, `updatesFact`, `tests`) or an id written into prose, goes out after that reply and uses the value it carries: never in the same parallel batch, never with a stand-in to fix later. A reference field refuses an unknown id; prose is not checked, and a Matter is frozen once anything takes it up. A record's handle and number follow the same rule. Ids you name yourself (`alt-`, `eo-`, `oq-`) are yours to choose. Code, commits and documents: `memolok-citations`.
 
 All prose parameters use `{ markdown, lang? }` — see `prose-and-raci.md` for which are wrapped in a `description` key.
 
@@ -77,7 +77,7 @@ Returns `{ names: [{ iri, givenName, familyName }] }`, each IRI once, a name `nu
 | `mdlGuid` | string | every kind but `feedback` |
 | `entry` | string: `MDRh7`, `MDR-7`, or the entry's own id | every kind but `MDL` |
 
-**Memolok's own account of who wrote what, and when** — the read for *"who created this?"*, *"who changed it?"*, *"who sealed it, with which roles named?"*. Returns `{ created, revisions, testimony, references, sealings }`: the creation's `by`, `at` and `basis` (the world fact a creation rests on where Memolok inferred its creator rather than witnessed it); every later write, oldest first, by `kind` (such as `edit`, `transition`, `share`, `accept`; new kinds appear as Memolok records them); each testimony value with the write that asserted it; for an analysis, every reference it has held, **retracted ones included**, which no other read shows; for a record, the roles it named at each sealing. Readable wherever what it describes is; a feedback report's is yours alone. Every `by` is an IRI: name it with `resolve_names`.
+**Memolok's own account of who wrote what, and when** — the read for *"who created this?"*, *"who changed it?"*, *"who sealed it, with which roles named?"*. Returns `{ created, revisions, testimony, references, sealings, updates }`: the creation's `by`, `at` and `basis` (the world fact a creation rests on where Memolok inferred its creator rather than witnessed it); every later write, oldest first, by `kind` (such as `edit`, `transition`, `share`, `accept`; new kinds appear as Memolok records them); each testimony value with the write that asserted it; for an analysis, every reference it has held, **retracted ones included**, which no other read shows; for a record, the roles it named at each sealing; for a world fact or an outcome, `updates`: every link it has held to an entry it updates, retracted ones included, by the number of the write that made it (0 for its creation) and of the one that `retracted` it. Readable wherever what it describes is; a feedback report's is yours alone. Every `by` is an IRI: name it with `resolve_names`.
 
 ### `get_MDLs`
 
@@ -172,15 +172,17 @@ Shared discovery params, plus `untaken` (bool, optional): `true` is the unproces
 
 ### `discover_world_facts`
 
-Shared discovery params, plus `correctsFact` (optional). Admission order, oldest first. Per fact: a heading, its id, `Admitted:`, subjects, summary, and `Corrects:` where it corrects an earlier fact.
+Shared discovery params, plus `correctsFact` and `updatesFact` (one id each, optional). Admission order, oldest first. Per fact: a heading, its id, `Admitted:`, subjects, summary, and `Corrects:` and `Updates:` where it corrects or updates earlier entries.
 
-**The almanac only ever grows.** A corrected fact stays beside the one correcting it, there is no live-facts-only filter, and `Corrects:` says what an entry replaced, never whether it *was* replaced. Do not present an old premise as current merely because it came back.
+**The almanac only ever grows.** A corrected or updated fact stays beside its successor, there is no live-facts-only filter, and `Corrects:` and `Updates:` say what an entry replaced, never whether it *was* replaced. Do not present an old premise as current merely because it came back.
 
-**`correctsFact: "<id>"` asks whether a World Fact or Observed Outcome was corrected**: it lists the one entry that corrects it, if any. The corrector is of either kind, so an empty page here means asking `discover_observed_outcomes` the same. A premise the world moved away from has no corrector.
+**`correctsFact: "<id>"` asks whether a World Fact or Observed Outcome was corrected**: it lists the one entry that corrects it, if any. The corrector is of either kind, so an empty page here means asking `discover_observed_outcomes` the same.
+
+**`updatesFact: "<id>"` asks what became of an entry since**: it lists those telling a later state of the world than it. Several may, of either kind, so **always ask `discover_observed_outcomes` the same too**. Finding none never proves that a premise still holds: such a link exists only where somebody made it.
 
 ### `discover_observed_outcomes`
 
-Shared discovery params, plus `mdr` (`MDRh7` or `MDR-7`, optional), which narrows to one record's wake, or `correctsFact`, as on `discover_world_facts`; the two together are refused. Observation order, oldest first. Per outcome: a heading, its id, the record it was realized from in both keys, how it was discovered, `testResult` where it tests a promise, `Observed:`, `Created by:`, subjects and summary.
+Shared discovery params, plus `mdr` (`MDRh7` or `MDR-7`, optional), which narrows to one record's wake, or `correctsFact` and `updatesFact`, as on `discover_world_facts`; either beside `mdr` is refused. Observation order, oldest first. Per outcome: a heading, its id, the record it was realized from in both keys, how it was discovered, `testResult` where it tests a promise, `Observed:`, `Created by:`, subjects and summary. What it corrects or updates is in `get_observed_outcome`.
 
 **The heading never judges the decision**: the derivation sees the observer's claim alone, not the expectation the entry tests. Whether a promise held is `testResult`, nothing else.
 
@@ -208,11 +210,11 @@ Point read. Reach it by `analysisId` from `get_matter`, `get_MDR` or `get_taken_
 
 ### `get_world_fact`
 
-`get_world_fact` takes `mdlGuid` + `worldFactId` and returns the whole admission — `worldFactId`, `manifests`, `createdAt`, `createdBy`, `authoredBy`, `observedBy`, optional `correctsFact` — plus the derived `title`, `summary` and `subjects` where Memolok has produced them. `createdBy` is the account that admitted it; `authoredBy` and `observedBy` are testimony of who wrote its words and who observed what it states.
+`get_world_fact` takes `mdlGuid` + `worldFactId` and returns the whole admission — `worldFactId`, `manifests`, `createdAt`, `createdBy`, `authoredBy`, `observedBy`, optional `correctsFact`, and `updatesFact`, the earlier states it updates (`[]` when none) — plus the derived `title`, `summary` and `subjects` where Memolok has produced them. `createdBy` is the account that admitted it; `authoredBy` and `observedBy` are testimony of who wrote its words and who observed what it states.
 
 ### `get_observed_outcome`
 
-`get_observed_outcome` takes `mdlGuid` + `observedOutcomeId` and returns the whole observation, plus the derived `title`, `summary` and `subjects` where Memolok has produced them. `createdBy` is the account that recorded it, Memolok's own account; `observedBy` and `authoredBy` are testimony of who saw it and who wrote its words.
+`get_observed_outcome` takes `mdlGuid` + `observedOutcomeId` and returns the whole observation, `correctsFact` and `updatesFact` as on `get_world_fact`, plus the derived `title`, `summary` and `subjects` where Memolok has produced them. `createdBy` is the account that recorded it, Memolok's own account; `observedBy` and `authoredBy` are testimony of who saw it and who wrote its words.
 
 ### `get_MDR_learning_delta`
 
@@ -450,7 +452,7 @@ Returns the record acknowledgement. A staged record has no number for anything t
 
 ### `admit_world_fact`
 
-`mdlGuid`, `claimDescription`, optional `correctsFact`, `authoredBy`, `observedBy`. Use `correctsFact` only for a fact that was wrong when admitted — never for ordinary world drift. Returns `{ worldFactId, mdlGuid, createdAt, body }`.
+`mdlGuid`, `claimDescription`, optional `correctsFact`, `updatesFact`, `authoredBy`, `observedBy`. `correctsFact` is one id, of an entry that was **wrong when admitted**. `updatesFact` is a list of ids, `wf_` and `oo_` in any mix and each once, of entries that were **right, and that the world has since moved away from**: this fact tells the later state. Returns `{ worldFactId, mdlGuid, createdAt, body }`.
 
 `authoredBy` is whoever wrote the claim's words, typically you; `observedBy` whoever observed what it states. Neither is filled in for you, and any two of them and the admitting account may be one person. **Naming a person.** The user is `whoami`. Anyone else named in conversation: look up their given and family name in `get_MDL`'s `members` — one match → that `iri`; several → ask which; none → ask for something that identifies them, and write that. Unattended → an `iri` only when both names match exactly one member; otherwise the name as given.
 
@@ -465,8 +467,21 @@ Returns the record acknowledgement. A staged record has no number for anything t
 | `tests` | `{ outcomeId }` or an id string, and nothing else | Required when `Expected` |
 | `testResult` | `Satisfied` \| `Violated` \| `Inconclusive` | Required when `Expected` |
 | `observedBy`, `authoredBy`, `correctsFact` | string | no |
+| `updatesFact` | string[] (`wf_` / `oo_` ids), as on `admit_world_fact` | no |
 
 There is no `observedAt` parameter — the server stamps the current time, so a wake cannot be backdated. Recording one typically Anchors the source record. A visitor may read outcomes and may not record one. Returns `{ observedOutcomeId, mdlGuid, mdrHandle, mdrNumber, createdAt, observedAt, body }`.
+
+### `assert_fact_update` / `retract_fact_update`
+
+| Param | Type | Required |
+| --- | --- | --- |
+| `mdlGuid` | string | yes |
+| `factId` | string (`wf_` / `oo_` id): the **later** state of the world | yes |
+| `updatesFact` | string (`wf_` / `oo_` id): the **earlier** state, one id and not a list | yes |
+
+Link two entries **already admitted**, or take back a link that was never true. The order is the world's, never the order of admission. Neither changes either entry's words. Members, admins and owners, whoever made the link.
+
+`assert_fact_update` returns `{ factId, updatesFact }`; a pair already linked changes nothing and answers the same. `retract_fact_update` returns `{ retracted: { factId, updatesFact } }`; a pair not linked answers `Fact update not found.`, on every repeat too. A retracted link stays in the provenance of `factId`. When the world changes again, admit a new fact instead of retracting.
 
 ## Scratchpad tools
 
@@ -474,7 +489,7 @@ Disposable working notes. See the **`manage-notes`** skill for the journeys.
 
 A note is its author's. Members, admins and owners read every note; a visitor reads none and keeps none. Only the author replaces a note; the author, or an admin or owner, deletes one. To build on somebody else's, read it and create a note of your own.
 
-Pass a `scratchpadId` to `hasContext`, `correctsFact`, `motivatedBy`, `tests.outcomeId` or `evidence` and the call fails telling you the value **is a scratchpad** — a category error, not a typo. Nothing in a ledger may reference one; if the material matters to a decision, admit it as a World Fact and cite that.
+Pass a `scratchpadId` to `hasContext`, `correctsFact`, `updatesFact`, `motivatedBy`, `tests.outcomeId` or `evidence` and the call fails telling you the value **is a scratchpad** — a category error, not a typo. Nothing in a ledger may reference one; if the material matters to a decision, admit it as a World Fact and cite that.
 
 ### `create_scratchpad`
 
@@ -588,6 +603,7 @@ Owner-only, no time limit. Patchable: `title`, `kind`, `report`, `userVerbatim`,
 | `access-denied` | `You do not have the necessary permissions to create decision records on this ledger.` | `create_MDR` by someone whose role on the ledger does not let them create records, such as a visitor |
 | `access-denied` | `You do not have the necessary permissions to edit this decision record.` | `update_MDR`, `transition_MDR_status` or `anchor_MDR` by someone whose role does not let them edit that record |
 | `access-denied` | `You do not have the necessary permissions to record observed outcomes on this ledger.` | `record_observed_outcome` by someone whose role does not let them record, such as a visitor |
+| `access-denied` | `You do not have the necessary permissions to change what a fact updates on this ledger.` | `assert_fact_update` or `retract_fact_update` by a visitor |
 | `access-denied` | `You do not have the necessary permissions to uncommit decision records on this ledger.` | `uncommit_MDR` by someone whose role does not let them uncommit, such as a member |
 | `access-denied` | `You do not have the necessary permissions to configure this ledger.` | `set_MDL_title` or `set_ledger_intent` by someone on the ledger whose role does not let them configure it |
 | `access-denied` | `You do not have the necessary permissions to share this ledger.` | `share_MDL` by a member or visitor; only an admin or owner shares a ledger |
@@ -597,6 +613,8 @@ Owner-only, no time limit. Patchable: `title`, `kind`, `report`, `userVerbatim`,
 | `incomplete` | `This change to the Memolok Decision Record was only partly made: …` | `transition_MDR_status` or `uncommit_MDR`: repeat the identical call to complete it (`write-failures.md`). **The same code on `create_analysis` or `submit_feedback` means the opposite**, as the rows above say: the tool decides which |
 | `change-pending` | `An earlier transition of this Memolok Decision Record to Accepted was only partly made. …`, `An earlier uncommit of this Memolok Decision Record was only partly made. …` | Repeat the earlier call it names first, then this one |
 | `change-pending` | `This Matter is being replaced by another call, and nothing was written. …`, `A Matter this call takes up was being replaced at the same moment, and nothing was written. …` | `replace_matter`, `create_analysis` or `attach_analysis_reference` met another call replacing that Matter. Read it again, and repeat shortly if the call still applies |
+| `change-pending` | `Another link between facts is being made on this ledger, and nothing was written. …` | `assert_fact_update` met another. Repeat it in a moment; if it keeps being refused, wait two minutes |
+| `update-loop` | `{id} already updates {id}, directly or through other entries, …` | `assert_fact_update` would let an entry update itself through others. Usually the direction is wrong: `factId` tells the later state |
 | `matter-taken-up` | `This Matter has been taken up, so it can no longer be replaced, and nothing was written. Register a new Matter instead.` | `replace_matter` on a matter something rests on. Register a new Matter with the corrected words |
 | `record-conflict` | `Could not mint Memolok Decision Record — duplicate handle or number.` | A write creating a record or changing its status collided with another minting the same handle or number. Read the record or the ledger again before repeating |
 | `correction-conflict` | `This … already has a direct corrector (at most one correctsFact edge per prior admission).` | `admit_world_fact` or `record_observed_outcome` naming in `correctsFact` an entry already corrected. Each admission takes one direct corrector: correct the one that corrected it |
@@ -639,7 +657,9 @@ Owner-only, no time limit. Patchable: `title`, `kind`, `report`, `userVerbatim`,
 | `{field} is under Memolok's namespace but is no principal's IRI; …` | `invalid-request` | A value under Memolok's namespace that is not a member's `…/m/<musr_…>#id`. Correct the form, or write someone outside Memolok without that prefix |
 | `discoveryType Expected requires tests referencing an expectedOutcome.` | `invalid-request` | Missing `tests` |
 | `An analysis must take up at least one input; motivatedBy is empty.` | `invalid-request` | Empty `motivatedBy` |
-| `motivatedBy[i] was not found in this Memolok Decision Ledger. An analysis input is a Matter, a World Fact or an Observed Outcome.` | `invalid-request`, `not-found` | An input the ledger does not hold, including another ledger's entry; nothing was written. `create_analysis` answers `invalid-request` with the index, your list's position; `attach_analysis_reference` answers `not-found`, naming `motivatedBy` with no index. `hasContext` and `correctsFact` answer another ledger's entry the same way, worded for their field |
+| `motivatedBy[i] was not found in this Memolok Decision Ledger. An analysis input is a Matter, a World Fact or an Observed Outcome.` | `invalid-request`, `not-found` | An input the ledger does not hold, including another ledger's entry; nothing was written. `create_analysis` answers `invalid-request` with the index, your list's position; `attach_analysis_reference` answers `not-found`, naming `motivatedBy` with no index. `hasContext`, `correctsFact` and `updatesFact` answer another ledger's entry the same way, worded for their field |
+| `Fact update not found.` | `not-found` | Retracting a link that is not there, or no longer is |
+| `{id} cannot update itself: factId and updatesFact name one entry.` | `invalid-request` | The same id sent twice |
 | `Analysis reference not found.` | `not-found` | Retracting a pair that is not attached, or no longer is |
 | `This analysis produced MDR-{n}, which has been committed. Uncommit that record before reopening the reasoning it was committed on.` | `invalid-request` | `reopen_analysis` once a produced record is sealed |
 | `{field} is a scratchpad id.` | `invalid-request` | A `msp_…` value passed to a reference field. Nothing may cite a note — admit a World Fact instead |

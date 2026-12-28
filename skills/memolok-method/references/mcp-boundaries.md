@@ -26,8 +26,9 @@
 | Lifecycle transition | `transition_MDR_status` |
 | Uncommit a retractable record | `uncommit_MDR` (admin/owner) |
 | Declare an external citation | `anchor_MDR` (member; permanent, and it makes an Uncommit impossible) |
-| World almanac | `admit_world_fact`, `get_world_fact` (one, whole), `discover_world_facts` (the almanac as prose, each fact with its summary and what it corrects; or what corrected one entry) |
-| Wake | `record_observed_outcome`, `get_observed_outcome` (one, whole), `discover_observed_outcomes` (a ledger's wake as prose, each with its summary and recorded result; or what corrected one entry) |
+| World almanac | `admit_world_fact`, `get_world_fact` (one, whole), `discover_world_facts` (the almanac as prose, each fact with its summary and what it corrects or updates; or what corrected or updated one entry) |
+| Wake | `record_observed_outcome`, `get_observed_outcome` (one, whole), `discover_observed_outcomes` (a ledger's wake as prose, each with its summary and recorded result; or what corrected or updated one entry) |
+| One admitted fact or outcome updating another, linked afterwards | `assert_fact_update`, `retract_fact_update` (member; anybody's link) |
 | Learning delta, one record | `get_MDR_learning_delta` |
 | Working notes | `create_scratchpad`, `get_scratchpad` (one, whole), `replace_scratchpad`, `delete_scratchpad`, `discover_scratchpads` (a ledger's notes as prose, each with the title and summary Memolok derived for it) |
 | Feedback to Memonos, the team behind Memolok | `submit_feedback`, `get_feedback`, `list_feedback` (the user's own reports, newest first), `update_feedback` — see the `send-feedback` skill |
@@ -62,7 +63,7 @@ Re-analysis, by contrast, **is** available: open a second analysis over the same
 | Open-question settlement registry queries |
 | Automatic supersession on a `Violated` result |
 
-**One entry at a time has lookups**: what cites it, depends on it, corrected it or took it up (`tools-catalog.md`). They say which entries name it, never which are affected. `get_MDR_learning_delta` covers one record at a time. For anything portfolio-wide, read with `discover_MDRs` and reason in conversation — do not claim the ledger surfaced it.
+**One entry at a time has lookups**: what cites it, depends on it, corrected it, updated it or took it up (`tools-catalog.md`). They say which entries name it, never which are affected. `get_MDR_learning_delta` covers one record at a time. For anything portfolio-wide, read with `discover_MDRs` and reason in conversation — do not claim the ledger surfaced it.
 
 ### Confirming a consent
 
@@ -89,13 +90,13 @@ Linking records to repository files, and freezing cited artifacts at t₀, are n
 
 ### Deletion
 
-**`delete_scratchpad` is the only delete tool, for the only deletable entity.** Everything else is frozen once taken up (`Matter`), immutable on admission (`WorldFact` substance) or sealed at t₀ (`DecisionRecord`), and there is no delete for any of them — a matter registered by mistake is corrected with `replace_matter` while nothing has taken it up, otherwise left unreferenced or closed through Path B, a wrong fact gets a correcting successor, a regretted record is uncommitted or superseded.
+**`delete_scratchpad` is the only delete tool, for the only deletable entity.** Everything else is frozen once taken up (`Matter`), immutable on admission (`WorldFact` substance) or sealed at t₀ (`DecisionRecord`), and there is no delete for any of them — a matter registered by mistake is corrected with `replace_matter` while nothing has taken it up, otherwise left unreferenced or closed through Path B, a wrong fact gets a correcting successor and an outdated one an updating successor, a regretted record is uncommitted or superseded.
 
 Do not generalise from the scratchpad tool. It exists only because a note is the one thing nothing else can depend on.
 
 ### Scratchpad references
 
-Nothing may reference a scratchpad, permanently and by design. Passing a `msp_…` id to `hasContext`, `correctsFact`, `motivatedBy`, `tests.outcomeId` or `evidence` is refused by name — as is an `mfb_…` feedback report id, which is not a ledger entity at all.
+Nothing may reference a scratchpad, permanently and by design. Passing a `msp_…` id to `hasContext`, `correctsFact`, `updatesFact`, `motivatedBy`, `tests.outcomeId` or `evidence` is refused by name — as is an `mfb_…` feedback report id, which is not a ledger entity at all.
 
 There is also no link the other way — no "promoted from", no edge from a note to what was made of it; `get_provenance` says who wrote an entry, never what material it came from. Content mined out of a note is authored fresh with no trail back, and the user should be told that once.
 

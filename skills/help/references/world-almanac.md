@@ -24,15 +24,17 @@ The test is whether it would stop if this ledger decided to stop it. *The vendor
 
 A fact that rests on a public page states the property that matters and links the page, with the date it was read, rather than copying the page in. A copy would need a correcting fact every time the page changed, because a fact is never edited.
 
-## Corrections, not edits
+## Corrections and updates, not edits
 
 Facts are admitted, never rewritten. When one turns out to be wrong — you discover the budget was actually $8,000 all along — you admit a **new** fact that corrects the old one. The original stays, because decisions were made on it and the record of what people believed is the point.
 
 This produces a specific and useful signal. A decision that relied on a fact which was **wrong when it was admitted** is sitting on a **polluted premise**. It was not a bad choice — it was a rational choice on the information available — but its foundation has moved, and somebody should look at it.
 
+When the fact was right and **the world has changed since** — the budget really was $10,000, and then it was cut to $5,000 — you admit a new fact that *updates* the old one. Neither fact's words change, and nothing marks either as the current one: the link says which state of the world came later. That is your judgement, never worked out from dates. The link can also be added afterwards, between two facts already there, and taken back if it was a mistake.
+
 Note the precision: a polluted premise means the fact was wrong at the time. The world merely moving on is ordinary change, and a decision made correctly under conditions that no longer hold is not polluted. It may still deserve revisiting, which is **decision decay** — the slow erosion of decision quality by a shifting world and nobody's attention.
 
-> **Not built yet.** Admitting facts and recording corrections works today. Memolok does not yet scan the ledger to tell you which decisions relied on a fact that was later corrected, or which have decayed. The links are recorded faithfully, and your agent can follow them when you ask for a review — but nothing raises it unasked. For one fact at a time you can look yourself: its page in the portal lists the decisions that cite it and what corrected it, if anything did.
+> **Not built yet.** Admitting facts and recording corrections and updates works today. Memolok does not yet scan the ledger to tell you which decisions relied on a fact that was later corrected or updated, or which have decayed. The links are recorded faithfully, and your agent can follow them when you ask for a review — but nothing raises it unasked, and where nobody linked a change, or nobody admitted it, there is no link to follow. For one fact at a time you can look yourself: its page in the portal lists the decisions that cite it and what corrected it, if anything did.
 
 ## Why it outlives the people
 
@@ -42,4 +44,4 @@ Without it, that walks out of the door with them, and one person quietly remains
 
 ---
 
-When they want to admit, look up or correct a fact: **`manage-almanac`**. When they want to know which facts no longer hold, and which decisions rested on them: **`review-almanac`**.
+When they want to admit, look up, correct or update a fact: **`manage-almanac`**. When they want to know which facts no longer hold, and which decisions rested on them: **`review-almanac`**.

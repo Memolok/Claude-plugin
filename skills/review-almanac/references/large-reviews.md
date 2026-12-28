@@ -39,7 +39,7 @@ Say at the start that you will keep notes on their ledger, since visible entries
 
 **A brief carries everything.** A subagent holds none of this skill:
 
-- for checking facts: the verdict table, the rule that evidence must be checkable again, and the full text of its facts, corrections included;
+- for checking facts: the verdict table, the rule that evidence must be checkable again, and the full text of its facts, corrections and updates included;
 - for following them to decisions: the outcome table, the five places to look, and that a link or a status proves nothing;
 - for both: the entry's fields, where to write them, what it must not touch, and that it starts no subagents of its own.
 

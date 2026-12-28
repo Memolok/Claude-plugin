@@ -8,7 +8,7 @@ Plain definitions, with what you would probably have called the thing yourself. 
 | --- | --- |
 | **Memolok Decision Record** (**MDR**) | One decision, complete: what it was for, what was considered, what was committed, what was expected. Sometimes called *the fish*, from its shape. You might have said "a decision record" or "an ADR" |
 | **Memolok Decision Ledger** (**MDL**) | The collection those records live in, together with the facts they reason from. An epistemic boundary, not a folder. You might have said "the project's decision log" |
-| **almanac** | A ledger's collection of World Facts. It only grows: a wrong fact is corrected by admitting a new one, and the old one stays |
+| **almanac** | A ledger's collection of World Facts. It only grows: a fact that was wrong is corrected by admitting a new one, a fact the world has overtaken is **updated** by one, and the old one stays |
 | **Ledger Intent** | A ledger's short statement of what it is for, who it serves, and roughly where it is heading. Rewritten freely; read for orientation before starting new work. No decision ever points at it |
 | **Scratchpad** | A freeform working note on a ledger — no category, no status, and no title you have to think of (Memolok derives one automatically from the note). The one thing here its author can edit and delete at will, which is exactly why nothing may ever cite one. You might have said "a sticky note" |
 
