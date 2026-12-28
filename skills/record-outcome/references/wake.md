@@ -71,7 +71,7 @@ Only when the earlier reading was **wrong when it was made**:
 }
 ```
 
-Do **not** use `correctsFact` because the world changed. Latency that was genuinely 410ms in December and 190ms in March is two honest observations that coexist.
+Do **not** use `correctsFact` because the world changed. Latency that was genuinely 410ms in December and 190ms in March is two honest observations that coexist: March's carries `"updatesFact": ["<decemberObservedOutcomeId>"]`, a list, since it tells the later state.
 
 Each prior admission accepts at most one direct corrector, and a second is refused naming what it would correct:
 

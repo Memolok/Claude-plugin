@@ -24,7 +24,7 @@ The request was sent, and nothing says what became of it: no answer that could b
 
 If the change is there, carry on from it. If it is not, repeat the call once: after an outage, wait a little first. Where you cannot tell, say so, and give the user the reference.
 
-**Three need no looking: repeat the call once.** `share_MDL` and `request_MDL_vanish` never ask twice for the same thing, and `anchor_MDR` at worst counts the citation twice.
+**Five need no looking: repeat the call once.** `share_MDL` and `request_MDL_vanish` never ask twice for the same thing, `assert_fact_update` changes nothing for a pair already linked, `retract_fact_update` answers `Fact update not found.` once the link is gone, and `anchor_MDR` at worst counts the citation twice.
 
 ## Internal error with a reference
 
@@ -57,6 +57,8 @@ An earlier transition of this Memolok Decision Record to Accepted was only partl
 ```
 
 The same holds for an earlier uncommit, and for sealing a record whose links name one left unfinished. Repeat the named call first, then the one you were making.
+
+**On `assert_fact_update` the same code means something else**: another link is being made on this ledger, and nothing was written. Repeat your own call in a moment; if it keeps being refused, wait two minutes.
 
 ## Data service unavailable
 

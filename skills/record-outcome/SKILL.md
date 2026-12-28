@@ -120,7 +120,7 @@ It cannot supersede the original: a Rejection carries no `supersedes`, so the tw
 
 Mint a new outcome. Never edit a prior one.
 
-Correct an earlier observation only when it was **wrong at the time it was made** — a mis-read instrument, a bad query — using `correctsFact`. The world simply moving on is not a correction; that is a new observation that coexists with the old one.
+Correct an earlier observation only when it was **wrong at the time it was made** — a mis-read instrument, a bad query — using `correctsFact`. Where it was right and **the world has moved since**, list it in `updatesFact`, a world fact this outcome overtakes included: the new outcome tells the later state, and both stay. Look for it first (`discover_observed_outcomes` with `mdr`, `discover_world_facts`), and ask the user where it is not plain. Two honest readings of one state that disagree take neither. Linking outcomes already recorded, or taking a mistaken link back: **`manage-almanac`**.
 
 ## Anchoring
 

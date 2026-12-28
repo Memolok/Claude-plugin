@@ -14,6 +14,13 @@ The pack version is independent of the Memolok server's. You install the pack on
 
 *Everything that has landed has shipped. This section is a placeholder.*
 
+## 0.54.0-beta — 2026-12-28
+
+- **Your ledger can say that the world changed.** When a fact or an observed outcome was right and things have changed since, such as a budget that was cut, your agent looks for the earlier entry and says that the new one updates it. That is kept apart from a correction, which says that the earlier entry was wrong.
+- **Your agent can link two entries already on the ledger**, and take back a link made in error. Which state came later is your judgement: it never decides that from dates, and asks you where it is not plain.
+- **`/memolok:review-almanac` follows those links** from a change to the facts it overtook and the decisions that cite them. It still searches as well, since a fact with no such link may be out of date all the same.
+- **Needs Memolok server 0.49.0 or newer.** An older one refuses the link.
+
 ## 0.53.1-beta — 2026-12-25
 
 - **Your agent looks before it repeats a change that Memolok could not confirm.** When a change was sent and no answer came back, it no longer tells you that nothing was recorded. It checks whether the change is there, and repeats it only if it is not.
